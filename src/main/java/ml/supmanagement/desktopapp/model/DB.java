@@ -7,6 +7,12 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * @author Mack_TB
+ * @since 18/11/2021
+ * @version 1.0.1
+ */
+
 public class DB {
 //    private String JDBC_DRIVER = "org.h2.Driver";
 //    private String DB_URL = "jdbc:h2:./src/main/resources/db/demosup";
