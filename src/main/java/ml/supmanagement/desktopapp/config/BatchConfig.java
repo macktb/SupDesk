@@ -42,18 +42,8 @@ public class BatchConfig {
     private JobBuilderFactory jobBuilderFactory;
     @Autowired
     private StepBuilderFactory stepBuilderFactory;
-/*    @Autowired
-    private ItemReader<Computer> computerReader;
-    @Autowired
-    private ItemProcessor<Computer, Computer> computerProcessor;*/
-/*    @Autowired
-    private ItemWriter<Computer> computerWriter;*/
 //    @Autowired
     private final ComputerService computerService;
-    /*@Autowired
-    private ComputerRepository computerRepository;*/
-/*    @Autowired
-    private JobRepository jobRepository;*/
 
     @Autowired
     public BatchConfig(@Lazy ComputerService computerService) {
@@ -99,22 +89,6 @@ public class BatchConfig {
         };
     }
 
-/*
-    @Bean
-    public Step step(@Value("#{jobParameters['fullPathFileName']}") String pathToFile) {
-        return stepBuilderFactory.get("ETL-Computer-step")
-                .<Computer, Computer>chunk(100)
-                .reader(computerReader(pathToFile))
-                .processor(computerProcessor())
-                .writer(computerWriter())
-                .build();
-    }*/
-
-    /*@Bean
-    public ItemReader<Computer> computerItemReader() {
-        return null;
-    }*/
-
    /* @Bean
     public ItemProcessor<Computer, Computer> computerProcessor() {
         return new ItemProcessor<Computer, Computer>() {
@@ -153,7 +127,6 @@ public class BatchConfig {
         fileItemReader.setName("CSV-READER");
         fileItemReader.setLinesToSkip(1);
         fileItemReader.setResource(new FileSystemResource(new File(pathToFile)));
-//        fileItemReader.setResource(new ClassPathResource("computers.csv"));
         fileItemReader.setLineMapper(lineMapper());
         return fileItemReader;
     }

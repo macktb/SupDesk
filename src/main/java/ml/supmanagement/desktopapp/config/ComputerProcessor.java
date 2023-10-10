@@ -6,6 +6,12 @@ import org.springframework.stereotype.Component;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * @author Mack_TB
+ * @since 05/10/2023
+ * @version 1.0.0
+ */
+
 @Component
 public class ComputerProcessor implements ItemProcessor<Computer, Computer> {
     private final AtomicInteger processedCount = new AtomicInteger(0);
