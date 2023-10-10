@@ -8,14 +8,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import ml.supmanagement.desktopapp.MainApp;
 import ml.supmanagement.desktopapp.model.AppUtil;
@@ -104,7 +101,6 @@ public  class ContentController implements Initializable {
     public void loadGui() {
         setNode(fxmlDocument);
         MainApp.getPrimaryStage().sizeToScene();
-//        MainApp.getPrimaryStage().initStyle(StageStyle.DECORATED);
     }
 
     public void setApp(MainApp app) {

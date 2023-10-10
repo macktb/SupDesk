@@ -1,10 +1,9 @@
 package ml.supmanagement.desktopapp.model;
 
-import io.github.palexdev.materialfx.controls.MFXButton;
-import javafx.scene.control.Tooltip;
-import org.kordamp.ikonli.javafx.FontIcon;
-
-import javax.persistence.*;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 
 /**
  * @author Mack_TB

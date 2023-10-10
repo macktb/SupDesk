@@ -8,7 +8,11 @@
 <?import javafx.scene.text.*?>
 <?import org.kordamp.ikonli.javafx.*?>
 
-<!--<?import io.github.palexdev.materialfx.controls.MFXLabel?>-->
+<!--
+* @author Mack_TB
+* @since 18/11/2021
+* @version 1.0.1
+-->
 
 <VBox fx:id="vbRoot" stylesheets="@../static/css/style.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ml.supmanagement.desktopapp.controller.StockController">
    <children>

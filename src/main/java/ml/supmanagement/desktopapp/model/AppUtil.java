@@ -2,6 +2,12 @@ package ml.supmanagement.desktopapp.model;
 
 import ml.supmanagement.desktopapp.controller.*;
 
+/**
+ * @author Mack_TB
+ * @since 18/11/2021
+ * @version 1.0.1
+ */
+
 public class AppUtil {
     private static SplashController splashController;
     private static ContentController container;

@@ -1,7 +1,5 @@
 package ml.supmanagement.desktopapp.model;
 
-import ml.supmanagement.desktopapp.model.Computer;
-
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;

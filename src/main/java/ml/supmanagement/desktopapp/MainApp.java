@@ -1,6 +1,5 @@
 package ml.supmanagement.desktopapp;
 
-import com.sun.javafx.application.LauncherImpl;
 import io.github.palexdev.materialfx.css.themes.MFXThemeManager;
 import io.github.palexdev.materialfx.css.themes.Themes;
 import javafx.application.Application;
@@ -9,11 +8,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import ml.supmanagement.desktopapp.controller.ContentController;
-import ml.supmanagement.desktopapp.controller.SplashController;
 import org.kordamp.bootstrapfx.BootstrapFX;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;

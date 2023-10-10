@@ -1,6 +1,5 @@
 package ml.supmanagement.desktopapp.controller;
 
-//import io.github.palexdev.materialfx.controls.MFXStageDialog;
 import com.jfoenix.controls.JFXTextArea;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXTextField;
@@ -9,8 +8,10 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
-import ml.supmanagement.desktopapp.model.*;
-import net.synedra.validatorfx.Validator;
+import ml.supmanagement.desktopapp.model.AppUtil;
+import ml.supmanagement.desktopapp.model.Computer;
+import ml.supmanagement.desktopapp.model.ComputerService;
+import ml.supmanagement.desktopapp.model.StudentService;
 import org.springframework.stereotype.Controller;
 
 import java.net.URL;

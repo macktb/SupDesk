@@ -1,29 +1,10 @@
 package ml.supmanagement.desktopapp.controller;
 
-import io.github.palexdev.materialfx.beans.NumberRange;
-import io.github.palexdev.materialfx.controls.MFXProgressBar;
-import io.github.palexdev.materialfx.css.themes.MFXThemeManager;
-import io.github.palexdev.materialfx.css.themes.Themes;
-import io.github.palexdev.materialfx.effects.Interpolators;
-import io.github.palexdev.materialfx.utils.AnimationUtils;
-import javafx.animation.Animation;
-import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
-import javafx.scene.control.ProgressIndicator;
-import javafx.scene.image.Image;
-import javafx.stage.Stage;
-import javafx.util.Duration;
-import ml.supmanagement.desktopapp.MainApp;
-import ml.supmanagement.desktopapp.model.AppUtil;
-import org.kordamp.bootstrapfx.BootstrapFX;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
