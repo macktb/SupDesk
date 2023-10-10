@@ -58,26 +58,7 @@ public class UpdateDialogController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         tfStudent.setDisable(true);
-//        validateInput();
-//        btnValid.disableProperty().bind(validator.containsWarningsProperty());
-
     }
-
-/*    private void validateInput() {
-        *//*validator.createCheck()
-                .dependsOn("serialNumber", tfSerialNumber.textProperty())
-                .withMethod(c -> {
-                    String serialNumber = c.get("serialNumber");
-                    if (serialNumber.isEmpty() && serialNumber.isBlank()) {
-                        c.warn("Numéro de série est obligatoire");
-                    } else if (computerService.findComputerBySerialNumber(serialNumber) != null) {
-                        c.error("Numéro de série déjà pris");
-                    }
-                })
-                .decorates(tfSerialNumber)
-                .immediate();*//*
-        StockController.validateInput(validator, tfMark, tfPrice);
-    }*/
 
     @FXML
     void handleCancel(ActionEvent event) {
@@ -86,21 +67,12 @@ public class UpdateDialogController implements Initializable {
 
     @FXML
     void handleValid(ActionEvent event) {
-        /*boolean isSuccess = false;
-        String oldSerialNumber = AppUtil.getStockController().getSerialNumber();*/
-        Computer computer = null;
         String serialNumber = tfSerialNumber.getText();
         String mark = tfMark.getText();
         long price = Long.parseLong(tfPrice.getText());
         String description = taDescription.getText();
         String content;
-       /* if (tfStudent.getText() == null || tfStudent.getText().isEmpty()) {
-            computer = this.computerService.addComputer(serialNumber, mark, price);
-        } else {
-            long matricule = Long.parseLong(tfStudent.getText()); // possible NPE
-            computer = this.computerService.addComputer(serialNumber, mark, price, studentService.findStudentByMatricule(matricule));
-        }*/
-//        this.computerService.updateComputer(serialNumber, mark, price);
+
         if (lbTitle.getText().equals("Ajouter")) {
             computerService.addComputer(serialNumber, mark, price, description);
             System.out.println("Ajout effectué avec succès");
@@ -114,18 +86,11 @@ public class UpdateDialogController implements Initializable {
             content = "Machine modifiée avec succès.";
             System.out.println("Modification effectuée avec succès");
         }
-//        if (computer != null) {
-            AppUtil.getStockController().loadTableStock();
-            stageDialog.close();
-            AppUtil.getStockController().handleRefresh(content);
-      /*  } else {
-            System.out.println("Echec de modification");
-        }*/
-    }
 
-//    private boolean isInputValid() {
-//        return tfSerialNumber.isValid() && tfMark.isValid() && tfPrice.isValid();
-//    }
+        AppUtil.getStockController().loadTableStock();
+        stageDialog.close();
+        AppUtil.getStockController().handleRefresh(content);
+    }
 
     public MFXTextField getTfMark() {
         return tfMark;
@@ -170,14 +135,6 @@ public class UpdateDialogController implements Initializable {
     public void setLbTitle(Label lbTitle) {
         this.lbTitle = lbTitle;
     }
-
-/*    public Validator getValidator() {
-        return validator;
-    }
-
-    public void setValidator(Validator validator) {
-        this.validator = validator;
-    }*/
 
     public void setStageDialog(MFXStageDialog stageDialog) {
         this.stageDialog = stageDialog;

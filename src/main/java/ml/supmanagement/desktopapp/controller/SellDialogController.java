@@ -51,15 +51,13 @@ public class SellDialogController implements Initializable {
     private final StudentService studentService;
     private final ComputerService computerService;
     private final PaymentPlanService paymentPlanService;
-//    private final PaymentService paymentService;
     private List<PaymentPlan> paymentPlans;
 
     @Autowired
-    public SellDialogController(StudentService studentService, ComputerService computerService, PaymentPlanService paymentPlanService/*, PaymentService paymentService*/) {
+    public SellDialogController(StudentService studentService, ComputerService computerService, PaymentPlanService paymentPlanService) {
         this.studentService = studentService;
         this.computerService = computerService;
         this.paymentPlanService = paymentPlanService;
-//        this.paymentService = paymentService;
     }
 
     @Override
@@ -92,13 +90,6 @@ public class SellDialogController implements Initializable {
     }
 
     private void validateInput() {
-        /*tfStudent.getValidator().add(
-                BindingUtils.toProperty(Bindings.createBooleanBinding(() -> !tfStudent.getText().isEmpty() && !tfStudent.getText().isBlank(), tfStudent.textProperty())),
-                "Matricule est obligatoire");
-        tfStudent.getValidator().add(
-                BindingUtils.toProperty(Bindings.createBooleanBinding(() -> tfStudent.getText().matches("\\d+([.,]?\\d+)?"), tfStudent.textProperty())),
-                "Matricule invalide (doit être numerique)");
-        tfStudent.setValidated(true);*/
         validator.createCheck()
                 .dependsOn("matricule", tfStudent.textProperty())
                 .withMethod(c -> {

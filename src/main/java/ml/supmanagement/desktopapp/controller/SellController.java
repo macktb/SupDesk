@@ -79,9 +79,6 @@ public class SellController implements Initializable {
     private JFXButton btnAddPP;
 
     private GuiController guiController;
-    /*private String serialNumber;
-    private String mark;
-    private double price;*/
     private List<Computer> untakenComputers;
     private final StudentService studentService;
     private final ComputerService computerService;
@@ -154,7 +151,6 @@ public class SellController implements Initializable {
         tcAllocate.setCellFactory(param -> new ButtonCell("eli-certificate", "Louer", tvStock));
 
         tvStock.getItems().clear();
-//        untakenComputers = DB.getInstance().getComputers(mark);
         untakenComputers = computerService.getUntakenComputers(mark);
         tvStock.getItems().addAll(untakenComputers);
     }

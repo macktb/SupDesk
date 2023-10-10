@@ -75,15 +75,6 @@ public class StockController implements Initializable {
     @FXML
     private MFXProgressSpinner progressSpinImport;
 
-   /* @FXML
-    private MFXTextField tfMark;
-
-    @FXML
-    private MFXTextField tfPrice;
-
-    @FXML
-    private MFXTextField tfSerialNumber;*/
-
     @FXML
     private TableView<Computer> tvStock;
 
@@ -137,8 +128,6 @@ public class StockController implements Initializable {
     private JFXTextArea taPathFile;
 
     private GuiController guiController;
-//    private String serialNumber;
-//    private Pane pane;
     private Student student;
 
     private final StudentService studentService;
@@ -146,14 +135,12 @@ public class StockController implements Initializable {
     private final PaymentService paymentService;
     private List<Payment> payments;
     private File selectedFile;
-//    private final BatchConfig batchConfig;
 
     @Autowired
-    public StockController(StudentService studentService, ComputerService computerService, PaymentService paymentService/*, BatchConfig batchConfig*/) {
+    public StockController(StudentService studentService, ComputerService computerService, PaymentService paymentService) {
         this.studentService = studentService;
         this.computerService = computerService;
         this.paymentService = paymentService;
-//        this.batchConfig = batchConfig;
     }
 
     @Override
@@ -180,7 +167,6 @@ public class StockController implements Initializable {
                             lbNames.setText(String.valueOf(newValue.getStudent()));
                             lbBirthday.setText(String.valueOf(newValue.getStudent().getBirthday()));
                             payments = paymentService.getPaymentByStudentAndComputer(student, newValue);
-//                            lvPayment = new MFXCheckListView<>();
                             lvPayment.setItems(FXCollections.observableArrayList(payments));
                             disablePaid();
                         } else {
@@ -197,50 +183,9 @@ public class StockController implements Initializable {
         );
 
         loadTableStock();
-//        validateInput();
-       /* TooltipWrapper<MFXButton> signUpWrapper = new TooltipWrapper<>(
-                btnAdd,
-                validator.containsErrorsProperty(),
-                Bindings.concat("Peut pas ajouter:\n", validator.createStringBinding())
-        );*/
-//        btnAdd.disableProperty().bind(validator.containsWarningsProperty());
         progressSpinImport.getRanges1().add(NumberRange.of(0.0, 0.30));
         progressSpinImport.getRanges2().add(NumberRange.of(0.31, 0.60));
         progressSpinImport.getRanges3().add(NumberRange.of(0.61, 1.0));
-//        createAndPlayAnimation(progressSpinImport);
-
-    }
-
-
-    public void createAndPlayAnimation(ProgressIndicator indicator) {
-        Animation a1 = TimelineBuilder.build()
-                .add(
-                        KeyFrames.of(2000, indicator.progressProperty(), 0.3, Interpolators.INTERPOLATOR_V1),
-                        KeyFrames.of(4000, indicator.progressProperty(), 0.6, Interpolators.INTERPOLATOR_V1),
-                        KeyFrames.of(6000, indicator.progressProperty(), 1.0, Interpolators.INTERPOLATOR_V1)
-                )
-                .getAnimation();
-
-        Animation a2 = TimelineBuilder.build()
-                .add(
-                        KeyFrames.of(1000, indicator.progressProperty(), 0, Interpolators.INTERPOLATOR_V2)
-                )
-                .getAnimation();
-
-        /*a1.setOnFinished(end -> PauseBuilder.build()
-                .setDuration(Duration.seconds(1))
-                .setOnFinished(event -> a2.playFromStart())
-                .getAnimation()
-                .play()
-        );
-        a2.setOnFinished(end -> PauseBuilder.build()
-                .setDuration(Duration.seconds(1))
-                .setOnFinished(event -> a1.playFromStart())
-                .getAnimation()
-                .play()
-        );*/
-
-        a1.play();
     }
 
     public void resetDetails() {
@@ -253,11 +198,11 @@ public class StockController implements Initializable {
 //        lvPayment.setItems(null);
     }
 
+    // not used
     public void showUpdateDialog(String serialNumber, String mark, long price, Student student, String description) {
         AbstractMFXDialog dialog;
         MFXStageDialog stageDialog;
         UpdateDialogController controller;
-//        this.serialNumber = serialNumber;
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/templates/updateDialog.fxml"));
             loader.setControllerFactory(aClass -> MainApp.getApplicationContext().getBean(aClass));
@@ -286,7 +231,6 @@ public class StockController implements Initializable {
         AbstractMFXDialog dialog;
         MFXStageDialog stageDialog;
         UpdateDialogController controller;
-//        this.serialNumber = serialNumber;
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/templates/updateDialog.fxml"));
             loader.setControllerFactory(aClass -> MainApp.getApplicationContext().getBean(aClass));
@@ -360,30 +304,10 @@ public class StockController implements Initializable {
                 })
                 .decorates(tfPrice)
                 .immediate();
-        /*validator.createCheck()
-                .dependsOn("description", taDescription.textProperty())
-                .withMethod(c -> {
-                    String description = c.get("description");
-                    if (description.isEmpty() || description.isBlank()) {
-                        c.warn("Description est obligatoire");
-                    }
-                })
-                .decorates(taDescription)
-                .immediate();*/
     }
 
     @FXML
     void handleAdd(ActionEvent event) {
-        /*String serialNumber = tfSerialNumber.getText();
-        String mark = tfMark.getText();
-        long price = Long.parseLong(tfPrice.getText());
-//            DB.getInstance().createComputer(serialNumber, mark, price);
-        computerService.addComputer(serialNumber, mark, price);
-        handleRefresh();
-
-        tfSerialNumber.clear();
-        tfMark.clear();
-        tfPrice.clear();*/
         showDialog("Ajouter", null, null, 0, null, null);
     }
 
@@ -476,10 +400,8 @@ public class StockController implements Initializable {
 
         tvStock.getItems().clear();
         tvStock.getItems().addAll(computerService.getAllComputers());
-//        tvStock.getItems().addAll(DB.getInstance().getComputers());
         numberOfSoldComputer.setText("" + computerService.getNumberOfSoldComputers());
         numberOfUnsoldComputer.setText("" +computerService.getNumberOfUnsoldComputers());
-//        total.setText("Total : " + DB.getInstance().numberOfMachines());
         numberOfMachines.setText("" + computerService.getNumberOfMachines());
     }
 
