@@ -29,6 +29,12 @@ import org.springframework.core.io.FileSystemResource;
 import java.io.File;
 import java.util.List;
 
+/**
+ * @author Mack_TB
+ * @since 05/10/2023
+ * @version 1.0.0
+ */
+
 @Configuration
 @EnableBatchProcessing
 public class BatchConfig {
