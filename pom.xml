@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>ml.supmanagement</groupId>
-	<artifactId>desktopApp</artifactId>
+	<artifactId>SupDesk</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>desktopApp</name>
-	<description>desktopApp</description>
+	<name>SupDesk</name>
+	<description>Management of Sup IT equipment</description>
 	<properties>
 		<java.version>17</java.version>
 	</properties>
