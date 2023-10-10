@@ -7,6 +7,12 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
+<!--
+* @author Mack_TB
+* @since 18/11/2021
+* @version 1.0.1
+-->
+
 <AnchorPane prefHeight="450.0" prefWidth="650.0" styleClass="background_connection" stylesheets="@../static/css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ml.supmanagement.desktopapp.controller.SplashController">
    <children>
       <ImageView fitHeight="196.0" fitWidth="347.0" layoutX="152.0" layoutY="59.0" pickOnBounds="true" preserveRatio="true">

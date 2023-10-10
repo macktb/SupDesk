@@ -23,6 +23,12 @@
 <?import javafx.scene.text.TextFlow?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
+<!--
+* @author Mack_TB
+* @since 18/11/2021
+* @version 1.0.1
+-->
+
 <VBox fx:id="vbRoot" stylesheets="@../static/css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ml.supmanagement.desktopapp.controller.SellController">
    <children>
 <!--      <Separator prefWidth="200.0" />-->

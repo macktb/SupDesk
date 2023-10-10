@@ -5,6 +5,12 @@
 <?import javafx.scene.text.*?>
 <?import org.kordamp.ikonli.javafx.*?>
 
+<!--
+* @author Mack_TB
+* @since 18/11/2021
+* @version 1.0.1
+-->
+
 <?import javafx.scene.control.Label?>
 <VBox prefHeight="600.0" stylesheets="@../static/css/style.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ml.supmanagement.desktopapp.controller.HomeController">
    <children>

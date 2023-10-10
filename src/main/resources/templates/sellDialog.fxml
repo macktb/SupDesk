@@ -15,7 +15,11 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<!--<?import io.github.palexdev.materialfx.controls.MFXDialog?>-->
+<!--
+* @author Mack_TB
+* @since 18/11/2021
+* @version 1.0.1
+-->
 
 <MFXGenericDialog maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="450.0" stylesheets="@../static/css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ml.supmanagement.desktopapp.controller.SellDialogController">
    <top>
