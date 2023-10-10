@@ -114,7 +114,6 @@ public class BatchConfig {
         return new ItemWriter<Computer>() {
             @Override
             public void write(List<? extends Computer> list) throws Exception {
-//                computerRepository.saveAll(list);
                 computerService.addAllComputers(list);
             }
         };
