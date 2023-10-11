@@ -66,9 +66,6 @@ public class StockController implements Initializable {
     private AnchorPane apaneImport;
 
     @FXML
-    private JFXButton btnAdd;
-
-    @FXML
     private HBox hbAlert;
     @FXML
     private Text textAlert;
