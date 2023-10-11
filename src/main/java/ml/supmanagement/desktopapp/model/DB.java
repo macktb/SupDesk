@@ -84,7 +84,7 @@ public class DB {
                 String lastName = resultSet.getString(3);
                 LocalDate birthday = resultSet.getObject(4, LocalDate.class);
                 String level = resultSet.getString(6);
-                student = new Student(id, firstName, lastName, birthday, level);
+               // student = new Student(id, firstName, lastName, birthday, level);
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -104,8 +104,8 @@ public class DB {
                 String firstName = resultSet.getString(2);
                 String lastName = resultSet.getString(3);
                 LocalDate birthday = resultSet.getObject(4, LocalDate.class);
-                Student student = new Student(id, firstName, lastName, birthday);
-                students.add(student);
+                /*Student student = new Student(id, firstName, lastName, birthday);
+                students.add(student);*/
             }
         } catch (SQLException e) {
             e.printStackTrace();
