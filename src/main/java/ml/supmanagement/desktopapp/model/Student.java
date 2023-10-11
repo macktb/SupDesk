@@ -12,14 +12,14 @@ import java.util.List;
  */
 
 @Entity
-public class Student {
-    @Id
+public class Student extends User {
+    /*@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long matricule;
-    private String firstName;
+    private Long matricule;*/
+    /*private String firstName;
     private String lastName;
     private LocalDate birthday;
-    private char sex;
+    private char sex;*/
     private String level; // as L1, L2, ...
     @OneToMany(mappedBy = "student", cascade = CascadeType.DETACH)
     private List<Computer> computers;
@@ -27,31 +27,28 @@ public class Student {
     private List<Payment> payments = new ArrayList<>();
 
     public Student() {
-
+        super();
     }
 
-    public Student(Long matricule, String firstName, String lastName, LocalDate birthday) {
+    /*public Student(Long matricule, String firstName, String lastName, LocalDate birthday) {
         this.matricule = matricule;
         this.firstName = firstName;
         this.lastName = lastName.toUpperCase();
         this.birthday = birthday;
-    }
+    }*/
 
 
-    public Student(Long matricule, String firstName, String lastName, LocalDate birthday, String level) {
-        this(matricule, firstName, lastName.toUpperCase(), birthday);
-        this.level = level;
-    }
+//    public Student(Long matricule, String firstName, String lastName, LocalDate birthday, String level) {
+//        this(matricule, firstName, lastName.toUpperCase(), birthday);
+//        this.level = level;
+//    }
 
     public Student(String firstName, String lastName, LocalDate birthday, char sex, String level) {
-        this.firstName = firstName;
-        this.lastName = lastName.toUpperCase();
-        this.birthday = birthday;
-        this.sex = sex;
+        super(firstName, lastName, birthday, sex);
         this.level = level;
     }
 
-    public Long getMatricule() {
+   /* public Long getMatricule() {
         return matricule;
     }
 
@@ -89,6 +86,10 @@ public class Student {
 
     public void setSex(char sex) {
         this.sex = sex;
+    }*/
+
+    public Long getMatricule() {
+        return super.getId();
     }
 
     public String getLevel() {
@@ -117,6 +118,6 @@ public class Student {
 
     @Override
     public String toString() {
-        return firstName + " " + lastName + " (" + level + ")";
+        return super.firstName + " " + super.lastName + " (" + level + ")";
     }
 }

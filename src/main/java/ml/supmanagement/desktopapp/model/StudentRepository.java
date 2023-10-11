@@ -9,6 +9,6 @@ import org.springframework.stereotype.Repository;
  * @version 1.0.1
  */
 @Repository
-public interface StudentRepository extends JpaRepository<Student, Long> {
+public interface StudentRepository extends UserRepository<Student> {
 
 }
