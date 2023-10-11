@@ -17,15 +17,15 @@ import java.util.List;
 
 @SpringBootApplication
 public class DesktopAppApplication implements CommandLineRunner {
-
+	@Autowired
+	private EmployeeService employeeService;
 	@Autowired
 	private StudentService studentService;
-	/*@Autowired
-	private ComputerService computerService;*/
+	@Autowired
+	private ComputerService computerService;
 	@Autowired
 	private PaymentPlanService paymentPlanService;
-	/*@Autowired
-	private */
+
 
 	public static void main(String[] args) {
 //		SpringApplication.run(DesktopAppApplication.class, args);
@@ -38,6 +38,11 @@ public class DesktopAppApplication implements CommandLineRunner {
 	}
 
 	private void fictitiousData() {
+		Employee employee1 = new Employee("Oumar", "DIARRA", "oumar.diarra", "123456", "Logisticien");
+		Employee employee2 = new Employee("Bakary", "KONTAO", "bakary.kontao", "654321", "Chargé de portefeuille");
+		Employee employee3 = new Employee("Aîcha", "COULIBALY", "aicha.coulibaly", "123456", "Hotesse d'accueil");
+		employeeService.addAllEmployees(List.of(employee1, employee2, employee3));
+
 		studentService.addStudent("Awa", "Traoré", LocalDate.of(2000, 5, 15), 'F', "L1");
 		studentService.addStudent("Moussa", "Camara", LocalDate.of(2001, 7, 22), 'H', "L2");
 		studentService.addStudent("Mariam", "Diarra", LocalDate.of(1999, 3, 10), 'F', "L3");
@@ -61,6 +66,7 @@ public class DesktopAppApplication implements CommandLineRunner {
 		Computer computer9 = new Computer("SN009", "Toshiba", 275000, "RAM: 4 GB ; HDD: 1T; Processeur: i5 ");
 		Computer computer10 = new Computer("SN010", "Toshiba", 275000, "RAM: 4 GB ; HDD: 1T; Processeur: i5 ");
 //		computerService.addAllComputers(List.of(computer1, computer2, computer3, computer4, computer5, computer6, computer7, computer8, computer9, computer10));
+		computerService.addComputer("SN006", "Asus", 400000, "RAM: 8 GB ; HDD: 1T; Processeur: i");
 
 		PaymentPlan paymentPlan1 = new PaymentPlan(5, 200000);
 		PaymentPlan paymentPlan2 = new PaymentPlan(4, 200000);
