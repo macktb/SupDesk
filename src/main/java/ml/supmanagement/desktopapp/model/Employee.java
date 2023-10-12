@@ -1,7 +1,9 @@
 package ml.supmanagement.desktopapp.model;
 
 import javax.persistence.Entity;
+import javax.persistence.OneToMany;
 import java.time.LocalDate;
+import java.util.List;
 
 /**
  * @author Mack_TB
@@ -14,6 +16,10 @@ public class Employee extends User {
     private String username;
     private String password;
     private String function;
+    @OneToMany(mappedBy = "employee")
+    private List<Computer> computers;
+    @OneToMany(mappedBy = "employee")
+    private List<Rent> rents;
 
     public Employee() {
         super();
