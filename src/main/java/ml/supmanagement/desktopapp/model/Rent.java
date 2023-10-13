@@ -2,7 +2,6 @@ package ml.supmanagement.desktopapp.model;
 
 import javax.persistence.*;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 /**
  * @author Mack_TB
