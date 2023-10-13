@@ -48,46 +48,6 @@ public class Student extends User {
         this.level = level;
     }
 
-   /* public Long getMatricule() {
-        return matricule;
-    }
-
-    public void setMatricule(Long matricule) {
-        this.matricule = matricule;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public LocalDate getBirthday() {
-        return birthday;
-    }
-
-    public void setBirthday(LocalDate birthday) {
-        this.birthday = birthday;
-    }
-
-    public char getSex() {
-        return sex;
-    }
-
-    public void setSex(char sex) {
-        this.sex = sex;
-    }*/
-
     public Long getMatricule() {
         return super.getId();
     }
