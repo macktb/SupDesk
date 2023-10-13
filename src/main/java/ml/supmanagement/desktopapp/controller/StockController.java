@@ -1,6 +1,5 @@
 package ml.supmanagement.desktopapp.controller;
 
-import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextArea;
 import io.github.palexdev.materialfx.beans.NumberRange;
 import io.github.palexdev.materialfx.controls.MFXCheckListView;
@@ -9,10 +8,6 @@ import io.github.palexdev.materialfx.controls.MFXTextField;
 import io.github.palexdev.materialfx.controls.cell.MFXCheckListCell;
 import io.github.palexdev.materialfx.dialogs.AbstractMFXDialog;
 import io.github.palexdev.materialfx.dialogs.MFXStageDialog;
-import io.github.palexdev.materialfx.effects.Interpolators;
-import io.github.palexdev.materialfx.utils.AnimationUtils.KeyFrames;
-import io.github.palexdev.materialfx.utils.AnimationUtils.TimelineBuilder;
-import javafx.animation.Animation;
 import javafx.beans.property.SimpleLongProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -26,7 +21,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
-import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -126,6 +120,7 @@ public class StockController implements Initializable {
 
     private GuiController guiController;
     private Student student;
+    private Employee employee;
 
     private final StudentService studentService;
     private final ComputerService computerService;
@@ -159,10 +154,10 @@ public class StockController implements Initializable {
                         lbMark.setText(newValue.getMark());
                         lbPrice.setText("" + newValue.getPrice());
                         tDescription.setText(newValue.getDescription());
-                        student = newValue.getStudent();
+                        student = (Student) newValue.getUser();
                         if (student != null) {
-                            lbNames.setText(String.valueOf(newValue.getStudent()));
-                            lbBirthday.setText(String.valueOf(newValue.getStudent().getBirthday()));
+                            lbNames.setText(String.valueOf(student));
+                            lbBirthday.setText(String.valueOf(student.getBirthday()));
                             payments = paymentService.getPaymentByStudentAndComputer(student, newValue);
                             lvPayment.setItems(FXCollections.observableArrayList(payments));
                             disablePaid();
@@ -389,16 +384,16 @@ public class StockController implements Initializable {
         tcSerialNumber.setCellValueFactory(new PropertyValueFactory<Computer, String>("serialNumber"));
         tcMark.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getMark()));
         tcPrice.setCellValueFactory(cellData -> new SimpleLongProperty(cellData.getValue().getPrice()).asObject());
-        tcStudent.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getStudent()));
+        tcStudent.setCellValueFactory(cellData -> new SimpleObjectProperty<>((Student) cellData.getValue().getUser()));
         tcPaidAmount.setCellValueFactory(cellData -> new SimpleObjectProperty<>(
-                paymentService.getPaidAmountByStudentByComputer(cellData.getValue().getStudent(), cellData.getValue()))
+                paymentService.getPaidAmountByStudentByComputer((Student) cellData.getValue().getUser(), cellData.getValue()))
         );
         tcUpdate.setCellFactory(param -> new ButtonCell("eli-edit", "Modifier", tvStock));
 
         tvStock.getItems().clear();
         tvStock.getItems().addAll(computerService.getAllComputers());
         numberOfSoldComputer.setText("" + computerService.getNumberOfSoldComputers());
-        numberOfUnsoldComputer.setText("" +computerService.getNumberOfUnsoldComputers());
+        numberOfUnsoldComputer.setText("" + computerService.getNumberOfUnsoldComputers());
         numberOfMachines.setText("" + computerService.getNumberOfMachines());
     }
 

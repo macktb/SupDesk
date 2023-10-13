@@ -13,6 +13,7 @@ import javafx.stage.Modality;
 import ml.supmanagement.desktopapp.MainApp;
 import ml.supmanagement.desktopapp.model.AppUtil;
 import ml.supmanagement.desktopapp.model.Computer;
+import ml.supmanagement.desktopapp.model.Student;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.IOException;
@@ -46,7 +47,7 @@ public class ButtonCell extends TableCell<Computer, Void> {
             switch (icon) {
                 case "eli-edit" -> {
 //                    AppUtil.getStockController().showUpdateDialog(c.getSerialNumber(), c.getMark(), c.getPrice(), c.getStudent(), c.getDescription());
-                    AppUtil.getStockController().showDialog("Editer", c.getSerialNumber(), c.getMark(), c.getPrice(), c.getStudent(), c.getDescription());
+                    AppUtil.getStockController().showDialog("Editer", c.getSerialNumber(), c.getMark(), c.getPrice(), (Student) c.getUser(), c.getDescription());
                 }
                 case "eli-screenshot" -> {
                     System.out.println("Sell");

@@ -21,7 +21,7 @@ public class Student extends User {
     private LocalDate birthday;
     private char sex;*/
     private String level; // as L1, L2, ...
-    @OneToMany(mappedBy = "student", cascade = CascadeType.DETACH)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.DETACH)
     private List<Computer> computers;
     @OneToMany(mappedBy = "student", cascade = CascadeType.ALL)
     private List<Payment> payments = new ArrayList<>();

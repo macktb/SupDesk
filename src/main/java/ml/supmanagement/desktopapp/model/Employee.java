@@ -16,7 +16,7 @@ public class Employee extends User {
     private String username;
     private String password;
     private String function;
-    @OneToMany(mappedBy = "employee")
+    @OneToMany(mappedBy = "user")
     private List<Computer> computers;
     @OneToMany(mappedBy = "employee")
     private List<Rent> rents;
@@ -61,6 +61,22 @@ public class Employee extends User {
 
     public void setFunction(String function) {
         this.function = function;
+    }
+
+    public List<Computer> getComputers() {
+        return computers;
+    }
+
+    public void setComputers(List<Computer> computers) {
+        this.computers = computers;
+    }
+
+    public List<Rent> getRents() {
+        return rents;
+    }
+
+    public void setRents(List<Rent> rents) {
+        this.rents = rents;
     }
 
     @Override

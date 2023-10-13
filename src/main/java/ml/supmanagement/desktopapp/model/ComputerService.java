@@ -80,7 +80,7 @@ public class ComputerService {
     }
 
     public List<Computer> getComputerByStudent(Student student) {
-        return computerRepository.findByStudent(student);
+        return computerRepository.findByUser(student);
     }
 
     public boolean hasStudentPaidOldMachines(Student student) {
@@ -108,7 +108,6 @@ public class ComputerService {
         } else {
             System.out.println("ERROR: update--------------");
         }
-
     }
 
     public void updateComputer(String serialNumber, String newMark, long newPrice, String newDescription) {
@@ -121,7 +120,6 @@ public class ComputerService {
         } else {
             System.out.println("ERROR: update--------------");
         }
-
     }
 
     // sell a computer with fully payment
@@ -129,7 +127,7 @@ public class ComputerService {
         Computer storedComputer = findComputerBySerialNumber(serialNumber);
         if (storedComputer != null) {
             Student student = studentService.findStudentByMatricule(matricule);
-            storedComputer.setStudent(student);
+            storedComputer.setUser( student);
             storedComputer.setSold(true);
             Payment payment = paymentService.addPayment(storedComputer.getPrice(), student, storedComputer);
             computerRepository.save(storedComputer); // update
@@ -145,7 +143,7 @@ public class ComputerService {
         Computer storedComputer = findComputerBySerialNumber(serialNumber);
         if (storedComputer != null) {
             Student student = studentService.findStudentByMatricule(matricule);
-            storedComputer.setStudent(student);
+            storedComputer.setUser( student);
             storedComputer.setSold(true);
             List<Payment> payments = paymentService.addAllPayments(student, storedComputer, paymentPlan, advance);
             computerRepository.save(storedComputer);
