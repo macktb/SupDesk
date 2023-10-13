@@ -1,6 +1,7 @@
 package ml.supmanagement.desktopapp.model;
 
 import javax.persistence.*;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
@@ -14,8 +15,8 @@ public class Rent {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private LocalDateTime rentalStartDate;
-    private LocalDateTime rentalEndDate;
+    private LocalDate rentalStartDate;
+    private LocalDate rentalEndDate;
     @ManyToOne
     @JoinColumn(name = "employee_id")
     private Employee employee;
@@ -25,7 +26,7 @@ public class Rent {
 
     public Rent() { }
 
-    public Rent(LocalDateTime rentalStartDate, Employee employee, Computer computer) {
+    public Rent(LocalDate rentalStartDate, Employee employee, Computer computer) {
         this.rentalStartDate = rentalStartDate;
         this.employee = employee;
         this.computer = computer;
@@ -39,19 +40,19 @@ public class Rent {
         this.id = id;
     }
 
-    public LocalDateTime getRentalStartDate() {
+    public LocalDate getRentalStartDate() {
         return rentalStartDate;
     }
 
-    public void setRentalStartDate(LocalDateTime rentalStartDate) {
+    public void setRentalStartDate(LocalDate rentalStartDate) {
         this.rentalStartDate = rentalStartDate;
     }
 
-    public LocalDateTime getRentalEndDate() {
+    public LocalDate getRentalEndDate() {
         return rentalEndDate;
     }
 
-    public void setRentalEndDate(LocalDateTime rentalEndDate) {
+    public void setRentalEndDate(LocalDate rentalEndDate) {
         this.rentalEndDate = rentalEndDate;
     }
 

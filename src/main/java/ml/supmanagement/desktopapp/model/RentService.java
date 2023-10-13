@@ -3,7 +3,9 @@ package ml.supmanagement.desktopapp.model;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * @author Mack_TB
@@ -20,10 +22,39 @@ public class RentService {
         this.rentRepository = rentRepository;
     }
 
-    public Rent addRent(LocalDateTime rentalStartDate, Employee employee, Computer computer) {
+    public Rent addRent(LocalDate rentalStartDate, Employee employee, Computer computer) {
         Rent rent = new Rent(rentalStartDate, employee, computer);
         return rentRepository.save(rent);
     }
 
-    
+    public void addAllRents(List<Rent> rents) {
+        rentRepository.saveAll(rents);
+    }
+
+    public Rent findRentById(Long id) {
+        return rentRepository.findById(id).orElse(null);
+    }
+
+    public List<Rent> getAllRents() {
+        return rentRepository.findAll();
+    }
+
+    public List<Rent> getRentByEmployee(Employee employee) {
+        return rentRepository.findByEmployee(employee);
+    }
+
+    public List<Rent> getRentByEmployeeAndComputer(Employee employee, Computer computer) {
+        return rentRepository.findByEmployeeAndComputer(employee, computer);
+    }
+
+    public Rent updateRent(Long id, LocalDate rentalEndDate) {
+        Rent storedRent = findRentById(id);
+        if (storedRent != null) {
+            storedRent.setRentalEndDate(rentalEndDate);
+            return rentRepository.save(storedRent);
+        } else {
+            System.out.println("ERROR : update RENT--------------");
+            return null;
+        }
+    }
 }
