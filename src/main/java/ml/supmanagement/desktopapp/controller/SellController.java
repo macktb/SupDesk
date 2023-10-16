@@ -296,10 +296,14 @@ public class SellController implements Initializable {
                 controller.getTfUser().setPromptText("Etudiant");
                 validateInput(validator, controller.getTfUser(), controller.getCbSellType(), controller.getCbPaymentPlan(), controller.getCbAdvance());
                 controller.getHbPayment().toFront();
+                controller.getHbPayment().setVisible(true);
+                controller.getDpRentalStartDate().setVisible(false);
             } else { // Location
                 controller.getTfUser().setPromptText("Employée");
                 validateInput(validator, controller.getTfUser(), controller.getDpRentalStartDate());
                 controller.getDpRentalStartDate().toFront();
+                controller.getDpRentalStartDate().setVisible(true);
+                controller.getHbPayment().setVisible(false);
             }
         } catch (IOException e) {
             e.printStackTrace();

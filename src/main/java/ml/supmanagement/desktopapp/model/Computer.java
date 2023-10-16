@@ -111,5 +111,10 @@ public class Computer {
     public void setRented(boolean rented) {
         isRented = rented;
     }
+
+    @Override
+    public String toString() {
+        return serialNumber + "\t" + mark + " \t" + price;
+    }
 }
 

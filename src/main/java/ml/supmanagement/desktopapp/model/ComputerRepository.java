@@ -18,4 +18,7 @@ public interface ComputerRepository extends JpaRepository<Computer, String> {
     List<Computer> findByMarkContainsIgnoreCaseAndIsSoldAndIsRented(String mark, boolean isSold, boolean isRented);
 //    int updateComputerBySerialNumberAndStudentAndIsSoldTrue(String serialNumber, Student student);
     List<Computer> findByUser(User student);
+
+    List<Computer> findByIsSold(boolean isSold);
+    List<Computer> findByIsRented(boolean isRented);
 }

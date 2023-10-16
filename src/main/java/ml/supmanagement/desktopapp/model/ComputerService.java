@@ -88,6 +88,14 @@ public class ComputerService {
         return computerRepository.findByUser(student);
     }
 
+    public List<Computer> getUnrentedComputer() { // student
+        return computerRepository.findByIsRented(false);
+    }
+
+    public List<Computer> getUnsoldComputer() {
+        return computerRepository.findByIsSold(false);
+    }
+
     public boolean hasStudentPaidOldMachines(Student student) {
         long sum = 0;
         for (Computer computer : getComputerByStudent(student)) {
@@ -173,6 +181,10 @@ public class ComputerService {
         } else {
             System.out.println("ERROR: rent computer--------------");
         }
+    }
+
+    public long getRentalCountByComputer(Computer computer) {
+        return rentService.countByComputer(computer);
     }
 
     public BatchStatus runBatchJob(String filePath) {

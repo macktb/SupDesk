@@ -56,4 +56,8 @@ public class RentService {
             return null;
         }
     }
+
+    public long countByComputer(Computer computer) {
+        return rentRepository.countByComputer(computer);
+    }
 }

@@ -165,6 +165,7 @@ public class StockController implements Initializable {
                 lbServiceType.setText("Paiements");
 
             }
+            loadTableStock();
         });
         tvStock.getItems().clear();
         tvStock.getSelectionModel().selectedItemProperty().addListener(
@@ -420,13 +421,22 @@ public class StockController implements Initializable {
         tcMark.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getMark()));
         tcPrice.setCellValueFactory(cellData -> new SimpleLongProperty(cellData.getValue().getPrice()).asObject());
         tcUser.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getUser()));
-        tcPaidAmount.setCellValueFactory(cellData -> new SimpleObjectProperty<>(
-                paymentService.getPaidAmountByStudentByComputer((Student) cellData.getValue().getUser(), cellData.getValue()))
-        );
+
+        if (cbUser.getValue() != null && cbUser.getValue().equals("Employé")) {
+            tcRentalCount.setCellValueFactory(cellData -> new SimpleObjectProperty<>(computerService.getRentalCountByComputer(cellData.getValue())));
+            tcPaidAmount.setCellValueFactory(cellData -> new SimpleObjectProperty<>(null));
+            tvStock.getItems().clear();
+            tvStock.getItems().addAll(computerService.getUnsoldComputer());
+        } else { // Etudiant
+            tcPaidAmount.setCellValueFactory(cellData -> new SimpleObjectProperty<>(
+                    paymentService.getPaidAmountByStudentByComputer((Student) cellData.getValue().getUser(), cellData.getValue()))
+            );
+            tvStock.getItems().clear();
+            tvStock.getItems().addAll(computerService.getUnrentedComputer());
+        }
         tcUpdate.setCellFactory(param -> new ButtonCell("eli-edit", "Modifier", tvStock));
 
-        tvStock.getItems().clear();
-        tvStock.getItems().addAll(computerService.getAllComputers());
+//        tvStock.getItems().addAll(computerService.getAllComputers());
         numberOfSoldComputer.setText("" + computerService.getNumberOfSoldComputers());
         numberOfUnsoldComputer.setText("" + computerService.getNumberOfUnsoldComputers());
         numberOfMachines.setText("" + computerService.getNumberOfMachines());

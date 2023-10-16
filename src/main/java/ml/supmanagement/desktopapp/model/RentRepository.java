@@ -16,4 +16,6 @@ public interface RentRepository extends JpaRepository<Rent, Long> {
     List<Rent> findByEmployee(Employee employee);
 
     List<Rent> findByEmployeeAndComputer(Employee employee, Computer computer);
+
+    long countByComputer(Computer computer);
 }
