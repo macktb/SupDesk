@@ -43,15 +43,17 @@ public class ButtonCell extends TableCell<Computer, Void> {
                 }
                 case "eli-screenshot" -> {
                     System.out.println("Sell");
-                    AppUtil.getSellController().showSellDialog(c.getSerialNumber(), c.getMark(), c.getPrice());
+                    AppUtil.getSellController().showServiceDialog("Vente", c.getSerialNumber(), c.getMark(), c.getPrice());
                 }
                 case "eli-certificate" -> {
                     System.out.println("LOuer");
-                    AppUtil.getGuiController().showNotification("Louer: bientôt disponible !");
+//                    AppUtil.getGuiController().showNotification("Louer: bientôt disponible !");
+                    AppUtil.getSellController().showServiceDialog("Location", c.getSerialNumber(), c.getMark(), c.getPrice());
                 }
             }
         });
     }
+
     @Override
     protected void updateItem(Void item, boolean empty) {
         super.updateItem(item, empty);

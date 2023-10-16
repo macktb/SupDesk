@@ -8,6 +8,7 @@ import org.springframework.batch.core.repository.JobRestartException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
@@ -21,19 +22,23 @@ import java.util.Objects;
 public class ComputerService {
     private final ComputerRepository computerRepository;
     private final StudentService studentService;
+    private final EmployeeService employeeService;
     private final PaymentService paymentService;
+    private final RentService rentService;
     @Autowired
     private JobLauncher jobLauncher;
     @Autowired
     private Job computerJob;
 
     @Autowired
-    public ComputerService(ComputerRepository computerRepository, StudentService studentService, PaymentService paymentService/*, JobLauncher jobLauncher, Job job*/) {
+    public ComputerService(ComputerRepository computerRepository, StudentService studentService, EmployeeService employeeService, PaymentService paymentService,/*, JobLauncher jobLauncher, Job job*/RentService rentService) {
         this.computerRepository = computerRepository;
         this.studentService = studentService;
+        this.employeeService = employeeService;
         this.paymentService = paymentService;
         /*this.jobLauncher = jobLauncher;
         this.computerJob = job;*/
+        this.rentService = rentService;
     }
 
     public Computer addComputer(String serialNumber, String mark, long price) {
@@ -151,6 +156,22 @@ public class ComputerService {
             student.getPayments().addAll(payments);*/
         } else {
             System.out.println("ERROR: update-------------");
+        }
+    }
+
+    // Rent a computer to an employee
+    public void rentComputer(String serialNumber, Long matricule, LocalDate rentalStartDate) {
+        Computer storedComputer = findComputerBySerialNumber(serialNumber);
+        if (storedComputer != null) {
+            Employee employee = employeeService.findEmployeeById(matricule);
+            storedComputer.setUser( employee);
+            storedComputer.setRented(true);
+            Rent rent = rentService.addRent(rentalStartDate, employee, storedComputer);
+            computerRepository.save(storedComputer); // update
+//            employee.getComputers().add(storedComputer); // stock the computer to the list of student's computer
+//            employee.getRents().add(rent);
+        } else {
+            System.out.println("ERROR: rent computer--------------");
         }
     }
 

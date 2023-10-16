@@ -3,6 +3,7 @@ package ml.supmanagement.desktopapp.controller;
 import com.jfoenix.controls.JFXTextArea;
 import io.github.palexdev.materialfx.beans.NumberRange;
 import io.github.palexdev.materialfx.controls.MFXCheckListView;
+import io.github.palexdev.materialfx.controls.MFXComboBox;
 import io.github.palexdev.materialfx.controls.MFXProgressSpinner;
 import io.github.palexdev.materialfx.controls.MFXTextField;
 import io.github.palexdev.materialfx.controls.cell.MFXCheckListCell;
@@ -65,6 +66,8 @@ public class StockController implements Initializable {
     private Text textAlert;
     @FXML
     private MFXProgressSpinner progressSpinImport;
+    @FXML
+    private MFXComboBox<String> cbUser;
 
     @FXML
     private TableView<Computer> tvStock;
@@ -79,10 +82,12 @@ public class StockController implements Initializable {
     private TableColumn<Computer, String> tcSerialNumber;
 
     @FXML
-    private TableColumn<Computer, Student> tcStudent;
+    private TableColumn<Computer, User> tcUser;
 
     @FXML
     private TableColumn<Computer, Long> tcPaidAmount;
+    @FXML
+    private TableColumn<Computer, Long> tcRentalCount;
 
     @FXML
     private TableColumn<Computer, Void> tcUpdate;
@@ -113,6 +118,9 @@ public class StockController implements Initializable {
     private Text tDescription;
 
     @FXML
+    private Label lbServiceType;
+
+    @FXML
     private MFXCheckListView<Payment> lvPayment;
 
     @FXML
@@ -122,15 +130,15 @@ public class StockController implements Initializable {
     private Student student;
     private Employee employee;
 
-    private final StudentService studentService;
+//    private final StudentService studentService;
     private final ComputerService computerService;
     private final PaymentService paymentService;
     private List<Payment> payments;
     private File selectedFile;
 
     @Autowired
-    public StockController(StudentService studentService, ComputerService computerService, PaymentService paymentService) {
-        this.studentService = studentService;
+    public StockController(/*StudentService studentService,*/ ComputerService computerService, PaymentService paymentService) {
+//        this.studentService = studentService;
         this.computerService = computerService;
         this.paymentService = paymentService;
     }
@@ -140,6 +148,24 @@ public class StockController implements Initializable {
         AppUtil.setStockController(this);
         hbAlert.setVisible(false);
         resetDetails();
+        tcRentalCount.setVisible(false);
+        cbUser.setOnAction(actionEvent -> {
+            if (cbUser.getValue().equals("Employé")) {
+                System.out.println("Employee");
+                tcUser.setText("Employé");
+                tcRentalCount.setVisible(true);
+                tcPaidAmount.setVisible(false);
+                lbServiceType.setText("Locations");
+
+            } else { // Etudiant
+                System.out.println("Etudiant");
+                tcUser.setText("Etudiant");
+                tcRentalCount.setVisible(false);
+                tcPaidAmount.setVisible(true);
+                lbServiceType.setText("Paiements");
+
+            }
+        });
         tvStock.getItems().clear();
         tvStock.getSelectionModel().selectedItemProperty().addListener(
                 (ObservableValue<? extends Computer> observable,
@@ -154,13 +180,22 @@ public class StockController implements Initializable {
                         lbMark.setText(newValue.getMark());
                         lbPrice.setText("" + newValue.getPrice());
                         tDescription.setText(newValue.getDescription());
-                        student = (Student) newValue.getUser();
-                        if (student != null) {
-                            lbNames.setText(String.valueOf(student));
-                            lbBirthday.setText(String.valueOf(student.getBirthday()));
-                            payments = paymentService.getPaymentByStudentAndComputer(student, newValue);
-                            lvPayment.setItems(FXCollections.observableArrayList(payments));
-                            disablePaid();
+
+                        if (newValue.getUser() != null) {
+                            if (newValue.getUser() instanceof Student) {
+                                student = (Student) newValue.getUser();
+                                lbNames.setText(String.valueOf(student));
+                                lbBirthday.setText(String.valueOf(student.getBirthday()));
+                                payments = paymentService.getPaymentByStudentAndComputer(student, newValue);
+                                lvPayment.setItems(FXCollections.observableArrayList(payments));
+                                disablePaid();
+                            } else { // Employee
+                                System.out.println("Employee");
+                                employee = (Employee) newValue.getUser();
+                                lbNames.setText(String.valueOf(employee));
+                                lbBirthday.setText(String.valueOf(employee.getBirthday()));
+
+                            }
                         } else {
                             lbNames.setText("");
                             lbBirthday.setText("");
@@ -208,7 +243,7 @@ public class StockController implements Initializable {
             if (student != null) {
                 controller.getTfStudent().setText(String.valueOf(student.getMatricule()));
             }
-//            controller.getTfStudent().setDisable(true);
+//            controller.getTfUser().setDisable(true);
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -384,7 +419,7 @@ public class StockController implements Initializable {
         tcSerialNumber.setCellValueFactory(new PropertyValueFactory<Computer, String>("serialNumber"));
         tcMark.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getMark()));
         tcPrice.setCellValueFactory(cellData -> new SimpleLongProperty(cellData.getValue().getPrice()).asObject());
-        tcStudent.setCellValueFactory(cellData -> new SimpleObjectProperty<>((Student) cellData.getValue().getUser()));
+        tcUser.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getUser()));
         tcPaidAmount.setCellValueFactory(cellData -> new SimpleObjectProperty<>(
                 paymentService.getPaidAmountByStudentByComputer((Student) cellData.getValue().getUser(), cellData.getValue()))
         );
