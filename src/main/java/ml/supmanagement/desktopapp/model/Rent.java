@@ -70,4 +70,11 @@ public class Rent {
     public void setComputer(Computer computer) {
         this.computer = computer;
     }
+
+    @Override
+    public String toString() {
+        return rentalEndDate == null ?
+                id + " " + employee.getUsername() + " D.:" + rentalStartDate :
+                id + " " + employee.getUsername() + " D.:" + rentalStartDate + " E.:" + rentalEndDate;
+    }
 }

@@ -272,7 +272,7 @@
                                      </Label>
                                  </children>
                              </Pane>
-                             <JFXListView layoutX="7.0" layoutY="52.0" prefHeight="469.0" prefWidth="292.0" />
+                             <JFXListView layoutX="7.0" layoutY="52.0" prefHeight="465.0" prefWidth="292.0" />
 
 
                                                            <GridPane layoutX="41.0" layoutY="58.0" prefHeight="233.0" prefWidth="223.0">
@@ -336,23 +336,31 @@
                               </Label>
                                  </children>
                              </GridPane>
-                        <MFXCheckListView fx:id="lvPayment" layoutX="21.0" layoutY="301.0" prefHeight="206.0" prefWidth="263.0" />
-                        <JFXButton layoutX="187.0" layoutY="477.0" onAction="#handlePay" style="-fx-background-color: #00a2ff;" styleClass="fab50" textFill="#fffefe">
-                            <graphic>
-                                    <FontIcon iconColor="#fff" iconLiteral="fab-paypal" iconSize="15" />
-                            </graphic>
-                           <tooltip>
-                              <Tooltip text="Payer" />
-                           </tooltip>
-                        </JFXButton>
-                        <JFXButton layoutX="242.0" layoutY="477.0" onAction="#handlePrint" style="-fx-background-color: #F39C12;" styleClass="fab50" textFill="#fffefe">
-                            <graphic>
-                                   <FontIcon iconColor="#fff" iconLiteral="fas-print" iconSize="15" />
-                            </graphic>
-                            <tooltip>
-                              <Tooltip text="Imprimer" />
-                           </tooltip>
-                        </JFXButton>
+                        <StackPane layoutX="16.0" layoutY="301.0" prefHeight="206.0" prefWidth="274.0">
+                           <children>
+                              <MFXCheckListView fx:id="lvRental" layoutX="10.0" layoutY="10.0" prefHeight="206.0" prefWidth="274.0" />
+                              <MFXCheckListView fx:id="lvPayment" prefHeight="206.0" prefWidth="274.0" />
+                           </children></StackPane>
+                        <HBox alignment="TOP_RIGHT" layoutX="105.0" layoutY="263.0" prefHeight="40.0" prefWidth="181.0" spacing="5.0">
+                           <children>
+                              <JFXButton onAction="#handlePay" style="-fx-background-color: #00a2ff;" styleClass="fab2" textFill="#fffefe">
+                                  <graphic>
+                                          <FontIcon iconColor="#fff" iconLiteral="fab-paypal" iconSize="15" />
+                                  </graphic>
+                                 <tooltip>
+                                    <Tooltip text="Payer" />
+                                 </tooltip>
+                              </JFXButton>
+                              <JFXButton onAction="#handlePrint" style="-fx-background-color: #F39C12;" styleClass="fab2" textFill="#fffefe">
+                                  <graphic>
+                                         <FontIcon iconColor="#fff" iconLiteral="fas-print" iconSize="15" />
+                                  </graphic>
+                                  <tooltip>
+                                    <Tooltip text="Imprimer" />
+                                 </tooltip>
+                              </JFXButton>
+                           </children>
+                        </HBox>
                          </children>
                      </AnchorPane>
                </children>

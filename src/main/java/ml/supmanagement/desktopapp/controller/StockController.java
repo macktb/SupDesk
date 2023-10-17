@@ -124,6 +124,8 @@ public class StockController implements Initializable {
 
     @FXML
     private MFXCheckListView<Payment> lvPayment;
+    @FXML
+    private MFXCheckListView<Rent> lvRental;
 
     @FXML
     private JFXTextArea taPathFile;
@@ -135,14 +137,17 @@ public class StockController implements Initializable {
 //    private final StudentService studentService;
     private final ComputerService computerService;
     private final PaymentService paymentService;
+    private final RentService rentService;
     private List<Payment> payments;
+    private List<Rent> rentals;
     private File selectedFile;
 
     @Autowired
-    public StockController(/*StudentService studentService,*/ ComputerService computerService, PaymentService paymentService) {
+    public StockController(/*StudentService studentService,*/ ComputerService computerService, PaymentService paymentService, RentService rentService) {
 //        this.studentService = studentService;
         this.computerService = computerService;
         this.paymentService = paymentService;
+        this.rentService = rentService;
     }
 
     @Override
@@ -154,17 +159,19 @@ public class StockController implements Initializable {
         cbUser.setOnAction(actionEvent -> {
             if (cbUser.getValue().equals("Employé")) {
                 System.out.println("Employee");
-                tcUser.setText("Employé");
+                tcUser.setText("ÉMPLOYÉ");
                 tcRentalCount.setVisible(true);
                 tcPaidAmount.setVisible(false);
                 lbServiceType.setText("Locations");
+                lvRental.toFront();
 
             } else { // Etudiant
                 System.out.println("Etudiant");
-                tcUser.setText("Etudiant");
+                tcUser.setText("ÉTUDIANT");
                 tcRentalCount.setVisible(false);
                 tcPaidAmount.setVisible(true);
                 lbServiceType.setText("Paiements");
+                lvPayment.toFront();
 
             }
             loadTableStock();
@@ -197,7 +204,8 @@ public class StockController implements Initializable {
                                 employee = (Employee) newValue.getUser();
                                 lbNames.setText(String.valueOf(employee));
                                 lbBirthday.setText(String.valueOf(employee.getBirthday()));
-
+                                rentals = rentService.getRentByEmployeeAndComputer(employee, newValue);
+                                lvRental.setItems(FXCollections.observableArrayList(rentals));
                             }
                         } else {
                             lbNames.setText("");
@@ -205,6 +213,10 @@ public class StockController implements Initializable {
                             lvPayment.getItems().clear();
                             if (lvPayment.getItems() != null) {
                                 lvPayment.getItems().clear();
+                            }
+                            lvRental.getItems().clear();
+                            if (lvRental.getItems() != null) {
+                                lvRental.getItems().clear();
                             }
                         }
                         showPaneDetail(apaneDetails);
