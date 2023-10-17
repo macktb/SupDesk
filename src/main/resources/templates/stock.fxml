@@ -49,7 +49,7 @@
                         <Font name="System Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Label layoutX="13.0" layoutY="81.0" prefHeight="19.0" prefWidth="196.0" text="Nombre de machines vendues" textFill="#00000080">
+                  <Label layoutX="13.0" layoutY="79.0" prefHeight="19.0" prefWidth="196.0" text="Nombre de machines vendues" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
@@ -74,7 +74,7 @@
                         <Font name="System Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Label layoutX="13.0" layoutY="81.0" prefHeight="19.0" prefWidth="207.0" text="Nombre de machines louées" textFill="#00000080">
+                  <Label layoutX="13.0" layoutY="79.0" prefHeight="19.0" prefWidth="207.0" text="Nombre de machines louées" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
@@ -99,7 +99,7 @@
                         <Font name="System Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Label layoutX="13.0" layoutY="81.0" prefHeight="19.0" prefWidth="207.0" text="Nombre de machines non attribuées" textFill="#00000080">
+                  <Label layoutX="13.0" layoutY="79.0" prefHeight="19.0" prefWidth="207.0" text="Nombre de machines non attribuées" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
@@ -124,7 +124,7 @@
                         <Font name="System Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Label layoutX="13.0" layoutY="81.0" prefHeight="19.0" prefWidth="195.0" text="Nombre de machines en stock" textFill="#00000080">
+                  <Label layoutX="13.0" layoutY="79.0" prefHeight="19.0" prefWidth="195.0" text="Nombre de machines en stock" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
@@ -199,13 +199,13 @@
                   </HBox>
                        <TableView fx:id="tvStock" prefWidth="650.0" HBox.hgrow="SOMETIMES" VBox.vgrow="ALWAYS">
                            <columns>
-                               <TableColumn fx:id="tcSerialNumber" minWidth="60.0" prefWidth="111.0" text="Numéro de série" />
-                               <TableColumn fx:id="tcMark" minWidth="20.0" prefWidth="86.0" text="Marque" />
-                               <TableColumn fx:id="tcPrice" minWidth="20.0" prefWidth="107.0" text="Prix" />
-                               <TableColumn fx:id="tcUser" minWidth="20.0" prefWidth="125.0" text="Etudiant" />
-                               <TableColumn fx:id="tcPaidAmount" minWidth="15.0" prefWidth="104.0" text="Montant payé" />
-                        <TableColumn fx:id="tcRentalCount" minWidth="15.0" prefWidth="104.0" text="Nbre de locations" />
-                               <TableColumn fx:id="tcUpdate" maxWidth="197.0" prefWidth="115.0" text="Modifier" />
+                               <TableColumn fx:id="tcSerialNumber" minWidth="60.0" prefWidth="120.0" text="NUMÉRO DE SÉRIE" />
+                               <TableColumn fx:id="tcMark" minWidth="60.0" prefWidth="110.0" text="MARQUE" />
+                               <TableColumn fx:id="tcPrice" minWidth="30.0" prefWidth="107.0" text="PRIX" />
+                               <TableColumn fx:id="tcUser" minWidth="60.0" prefWidth="150.0" text="ÉTUDIANT" />
+                               <TableColumn fx:id="tcPaidAmount" minWidth="20.0" prefWidth="107.0" text="MONTANT PAYÉ" />
+                        <TableColumn fx:id="tcRentalCount" minWidth="20.0" prefWidth="120.0" text="NBR DE LOCATIONS" />
+                               <TableColumn fx:id="tcUpdate" maxWidth="197.0" prefWidth="104.0" text="MODIFIER" />
                            </columns>
                            <HBox.margin>
                                <Insets bottom="10.0" />
@@ -264,7 +264,7 @@
                                    <MFXComboBox fx:id="cbPaymentPlan" floatMode="BORDER" floatingText="PP" prefHeight="40.0" prefWidth="201.0" />
                                </children>-->
                            </GridPane>
-                        <MFXProgressSpinner id="determinateSpinner" fx:id="progressSpinImport" layoutX="184.0" layoutY="224.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="70.0" progress="0.0" />
+                        <MFXProgressSpinner id="determinateSpinner" fx:id="progressSpinImport" layoutX="185.0" layoutY="224.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="70.0" progress="0.0" />
                        </children>
                    </AnchorPane>
                      <AnchorPane fx:id="apaneDetails" maxHeight="-Infinity" maxWidth="306.0" prefHeight="524.0" prefWidth="306.0" style="-fx-background-color: white; -fx-background-radius: 3; -fx-border-raduis: 3; -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.15), 6.0, 0.7, 0.0,1.5);">

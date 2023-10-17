@@ -15,115 +15,111 @@
 <StackPane fx:id="root" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ml.supmanagement.desktopapp.controller.GuiController">
    <children>
       <BorderPane fx:id="borderPane" prefHeight="720.0" prefWidth="1160.0" stylesheets="@../static/css/style.css">
-         <left>
-            <AnchorPane maxWidth="60.0" minWidth="60.0" BorderPane.alignment="CENTER">
-               <children>
-                  <VBox alignment="CENTER" maxWidth="60.0" prefHeight="720.0" prefWidth="60.0" styleClass="card" xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1">
-                     <children>
-                        <HBox alignment="CENTER">
-                           <children>
-                              <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: transparent;">
-                                 <graphic>
-                                    <FontIcon fill="#d09439" iconLiteral="eli-user" iconSize="40" />
-                                 </graphic>
-                              </Button>
-                           </children>
-                           <VBox.margin>
-                              <Insets bottom="10.0" />
-                           </VBox.margin>
-                        </HBox>
-                        <Separator maxWidth="-Infinity" prefWidth="58.0" />
-                        <Button fx:id="home" alignment="TOP_LEFT" defaultButton="true" ellipsisString="" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="60.0" onAction="#handleAction" prefHeight="40.0" prefWidth="60.0" styleClass="nav-button" textFill="WHITE" VBox.vgrow="ALWAYS">
-                           <graphic>
-                              <FontIcon fill="WHITE" iconLiteral="eli-home" iconSize="30" wrappingWidth="38.0" />
-                           </graphic>
-                           <font>
-                              <Font size="19.0" />
-                           </font>
-                           <tooltip>
-                              <Tooltip fx:id="tt_home" text="Accueil">
-                                 <font>
-                                    <Font size="11.0" />
-                                 </font>
-                              </Tooltip>
-                           </tooltip>
-                        </Button>
-                        <Separator layoutX="10.0" layoutY="311.0" maxWidth="63.0" prefWidth="58.0" />
-                        <Button fx:id="stock" alignment="TOP_LEFT" defaultButton="true" ellipsisString="" layoutX="10.0" layoutY="71.0" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="60.0" onAction="#handleAction" prefHeight="40.0" prefWidth="60.0" styleClass="nav-button" textFill="WHITE">
-                           <graphic>
-                              <FontIcon fill="WHITE" iconLiteral="eli-screen" iconSize="30" wrappingWidth="38.0" />
-                           </graphic>
-                           <font>
-                              <Font size="19.0" />
-                           </font>
-                           <tooltip>
-                              <Tooltip fx:id="tt_stock" text="Stock">
-                                 <font>
-                                    <Font size="11.0" />
-                                 </font>
-                              </Tooltip>
-                           </tooltip>
-                        </Button>
-                        <Separator layoutX="10.0" layoutY="113.0" maxWidth="63.0" prefWidth="58.0" />
-                        <Button fx:id="sell" alignment="TOP_LEFT" defaultButton="true" ellipsisString="" layoutX="10.0" layoutY="116.0" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="60.0" onAction="#handleAction" prefHeight="40.0" prefWidth="60.0" styleClass="nav-button" textFill="WHITE">
-                           <graphic>
-                              <FontIcon fill="WHITE" iconLiteral="eli-screenshot" iconSize="30" wrappingWidth="38.0" />
-                           </graphic>
-                           <font>
-                              <Font size="19.0" />
-                           </font>
-                           <tooltip>
-                              <Tooltip fx:id="tt_sell" text="Vendre / allouer">
-                                 <font>
-                                    <Font size="11.0" />
-                                 </font>
-                              </Tooltip>
-                           </tooltip>
-                        </Button>
-                        <Separator layoutX="10.0" layoutY="158.0" maxWidth="63.0" prefWidth="58.0" />
-                        <Button fx:id="about" alignment="TOP_LEFT" defaultButton="true" ellipsisString="" layoutX="10.0" layoutY="161.0" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="60.0" onAction="#handleAction" prefHeight="40.0" prefWidth="60.0" styleClass="nav-button" textFill="WHITE">
-                           <graphic>
-                              <FontIcon fill="WHITE" iconLiteral="eli-info-sign" iconSize="30" wrappingWidth="38.0" />
-                           </graphic>
-                           <font>
-                              <Font size="19.0" />
-                           </font>
-                           <tooltip>
-                              <Tooltip fx:id="tt_about" text="A propos">
-                                 <font>
-                                    <Font size="11.0" />
-                                 </font>
-                              </Tooltip>
-                           </tooltip>
-                        </Button>
-                        <Separator layoutX="10.0" layoutY="311.0" maxWidth="63.0" prefWidth="58.0" />
-                        <VBox alignment="BOTTOM_CENTER" VBox.vgrow="ALWAYS">
-                           <children>
-                              <Button fx:id="update" alignment="BOTTOM_CENTER" ellipsisString="" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="60.0" onAction="#handleAction" prefHeight="40.0" prefWidth="60.0" textFill="WHITE" VBox.vgrow="ALWAYS">
-                                 <font>
-                                    <Font size="19.0" />
-                                 </font>
-                                 <graphic>
-                                    <FontIcon iconLiteral="eli-refresh" iconSize="28" wrappingWidth="38.0" />
-                                 </graphic>
-                                 <tooltip>
-                                    <Tooltip fx:id="tt_logout" text="Mis à jour">
-                                       <font>
-                                          <Font size="11.0" />
-                                       </font>
-                                    </Tooltip>
-                                 </tooltip>
-                              </Button>
-                           </children>
-                        </VBox>
-                     </children>
-                  </VBox>
-               </children>
-            </AnchorPane>
-         </left>
          <center>
             <StackPane BorderPane.alignment="CENTER" />
          </center>
+         <left>
+            <VBox alignment="CENTER" maxWidth="60.0" prefHeight="720.0" prefWidth="60.0" styleClass="card" BorderPane.alignment="CENTER">
+               <children>
+                  <HBox alignment="CENTER">
+                     <children>
+                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <FontIcon fill="#d09439" iconLiteral="eli-user" iconSize="40" />
+                           </graphic>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <Separator maxWidth="-Infinity" prefWidth="58.0" />
+                  <Button fx:id="home" alignment="TOP_LEFT" defaultButton="true" ellipsisString="" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="60.0" onAction="#handleAction" prefHeight="40.0" prefWidth="60.0" styleClass="nav-button" textFill="WHITE" VBox.vgrow="ALWAYS">
+                     <graphic>
+                        <FontIcon fill="WHITE" iconLiteral="eli-home" iconSize="30" wrappingWidth="38.0" />
+                     </graphic>
+                     <font>
+                        <Font size="19.0" />
+                     </font>
+                     <tooltip>
+                        <Tooltip fx:id="tt_home" text="Accueil">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Tooltip>
+                     </tooltip>
+                  </Button>
+                  <Separator layoutX="10.0" layoutY="311.0" maxWidth="63.0" prefWidth="58.0" />
+                  <Button fx:id="stock" alignment="TOP_LEFT" defaultButton="true" ellipsisString="" layoutX="10.0" layoutY="71.0" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="60.0" onAction="#handleAction" prefHeight="40.0" prefWidth="60.0" styleClass="nav-button" textFill="WHITE">
+                     <graphic>
+                        <FontIcon fill="WHITE" iconLiteral="eli-screen" iconSize="30" wrappingWidth="38.0" />
+                     </graphic>
+                     <font>
+                        <Font size="19.0" />
+                     </font>
+                     <tooltip>
+                        <Tooltip fx:id="tt_stock" text="Stock">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Tooltip>
+                     </tooltip>
+                  </Button>
+                  <Separator layoutX="10.0" layoutY="113.0" maxWidth="63.0" prefWidth="58.0" />
+                  <Button fx:id="sell" alignment="TOP_LEFT" defaultButton="true" ellipsisString="" layoutX="10.0" layoutY="116.0" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="60.0" onAction="#handleAction" prefHeight="40.0" prefWidth="60.0" styleClass="nav-button" textFill="WHITE">
+                     <graphic>
+                        <FontIcon fill="WHITE" iconLiteral="eli-screenshot" iconSize="30" wrappingWidth="38.0" />
+                     </graphic>
+                     <font>
+                        <Font size="19.0" />
+                     </font>
+                     <tooltip>
+                        <Tooltip fx:id="tt_sell" text="Vendre / allouer">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Tooltip>
+                     </tooltip>
+                  </Button>
+                  <Separator layoutX="10.0" layoutY="158.0" maxWidth="63.0" prefWidth="58.0" />
+                  <Button fx:id="about" alignment="TOP_LEFT" defaultButton="true" ellipsisString="" layoutX="10.0" layoutY="161.0" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="60.0" onAction="#handleAction" prefHeight="40.0" prefWidth="60.0" styleClass="nav-button" textFill="WHITE">
+                     <graphic>
+                        <FontIcon fill="WHITE" iconLiteral="eli-info-sign" iconSize="30" wrappingWidth="38.0" />
+                     </graphic>
+                     <font>
+                        <Font size="19.0" />
+                     </font>
+                     <tooltip>
+                        <Tooltip fx:id="tt_about" text="A propos">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Tooltip>
+                     </tooltip>
+                  </Button>
+                  <Separator layoutX="10.0" layoutY="311.0" maxWidth="63.0" prefWidth="58.0" />
+                  <VBox alignment="BOTTOM_CENTER" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Button fx:id="update" alignment="BOTTOM_CENTER" ellipsisString="" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="60.0" onAction="#handleAction" prefHeight="40.0" prefWidth="60.0" textFill="WHITE" VBox.vgrow="ALWAYS">
+                           <font>
+                              <Font size="19.0" />
+                           </font>
+                           <graphic>
+                              <FontIcon iconLiteral="eli-refresh" iconSize="28" wrappingWidth="38.0" />
+                           </graphic>
+                           <tooltip>
+                              <Tooltip fx:id="tt_logout" text="Mis à jour">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Tooltip>
+                           </tooltip>
+                        </Button>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </left>
       </BorderPane>
    </children>
 </StackPane>
