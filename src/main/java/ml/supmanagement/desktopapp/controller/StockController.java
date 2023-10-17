@@ -95,7 +95,9 @@ public class StockController implements Initializable {
     @FXML
     private Label numberOfSoldComputer;
     @FXML
-    private Label numberOfUnsoldComputer;
+    private Label numberOfRentedComputer;
+    @FXML
+    private Label numberOfUnassignedComputer;
     @FXML
     private Label numberOfMachines;
 
@@ -438,7 +440,8 @@ public class StockController implements Initializable {
 
 //        tvStock.getItems().addAll(computerService.getAllComputers());
         numberOfSoldComputer.setText("" + computerService.getNumberOfSoldComputers());
-        numberOfUnsoldComputer.setText("" + computerService.getNumberOfUnsoldComputers());
+        numberOfRentedComputer.setText("" + computerService.getNumberOfRentedComputers());
+        numberOfUnassignedComputer.setText("" + computerService.getNumberOfUnassignedComputers());
         numberOfMachines.setText("" + computerService.getNumberOfMachines());
     }
 

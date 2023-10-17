@@ -14,7 +14,7 @@
 
 <StackPane fx:id="root" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ml.supmanagement.desktopapp.controller.GuiController">
    <children>
-      <BorderPane fx:id="borderPane" prefHeight="720.0" prefWidth="1000.0" stylesheets="@../static/css/style.css">
+      <BorderPane fx:id="borderPane" prefHeight="720.0" prefWidth="1160.0" stylesheets="@../static/css/style.css">
          <left>
             <AnchorPane maxWidth="60.0" minWidth="60.0" BorderPane.alignment="CENTER">
                <children>

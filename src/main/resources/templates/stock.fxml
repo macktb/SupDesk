@@ -29,7 +29,7 @@
              <Label styleClass="background_pane" text="Stock" textFill="WHITE" />
          </children>
       </HBox>
-      <HBox fillHeight="false" prefHeight="150.0" prefWidth="200.0" spacing="20.0" VBox.vgrow="NEVER">
+      <HBox fillHeight="false" prefHeight="150.0" prefWidth="1100.0" spacing="20.0" VBox.vgrow="NEVER">
          <children>
             <AnchorPane maxWidth="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="220.0" styleClass="cardWhite" HBox.hgrow="NEVER">
                <children>
@@ -49,7 +49,7 @@
                         <Font name="System Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Label layoutX="13.0" layoutY="84.0" prefHeight="19.0" prefWidth="196.0" text="Nombre de machines vendues" textFill="#00000080">
+                  <Label layoutX="13.0" layoutY="81.0" prefHeight="19.0" prefWidth="196.0" text="Nombre de machines vendues" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
@@ -64,17 +64,42 @@
                         <FontIcon iconColor="WHITE" iconLiteral="fas-desktop" iconSize="30" layoutX="28.0" layoutY="48.0" /> <!--iconLiteral="fas-desktop"-->
                      </children>
                   </Pane>
-                  <Label alignment="CENTER_RIGHT" layoutX="95.0" layoutY="5.0" prefHeight="19.0" prefWidth="115.0" text="NON VENDUES" textFill="#00000080">
+                  <Label alignment="CENTER_RIGHT" layoutX="95.0" layoutY="5.0" prefHeight="19.0" prefWidth="115.0" text="LOUEES" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </Label>
-                  <Label fx:id="numberOfUnsoldComputer" alignment="CENTER_RIGHT" layoutX="114.0" layoutY="34.0" prefHeight="36.0" prefWidth="95.0" text="107">
+                  <Label fx:id="numberOfRentedComputer" alignment="CENTER_RIGHT" layoutX="114.0" layoutY="34.0" prefHeight="36.0" prefWidth="95.0" text="107">
                      <font>
                         <Font name="System Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Label layoutX="13.0" layoutY="84.0" prefHeight="19.0" prefWidth="207.0" text="Nombre de machines non vendues" textFill="#00000080">
+                  <Label layoutX="13.0" layoutY="81.0" prefHeight="19.0" prefWidth="207.0" text="Nombre de machines louées" textFill="#00000080">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+            <AnchorPane layoutX="270.0" layoutY="30.0" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="220.0" styleClass="cardWhite">
+               <children>
+                  <Separator layoutX="14.0" layoutY="69.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="6.0" prefWidth="195.0" style="-fx-background-color: #1900ff; -fx-background-radius: 10;" />
+                  <Pane layoutX="19.0" layoutY="-14.0" prefHeight="74.0" prefWidth="90.0" style="-fx-background-radius: 4 4 0 0; -fx-background-color: #1900ff;" styleClass="background_connection">
+                     <children>
+                        <FontIcon iconColor="WHITE" iconLiteral="fas-desktop" iconSize="30" layoutX="28.0" layoutY="48.0" />
+                     </children>
+                  </Pane>
+                  <Label alignment="CENTER_RIGHT" layoutX="95.0" layoutY="5.0" prefHeight="19.0" prefWidth="115.0" text="NON ATTRIBUEE" textFill="#00000080">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="numberOfUnassignedComputer" alignment="CENTER_RIGHT" layoutX="114.0" layoutY="34.0" prefHeight="36.0" prefWidth="95.0" text="107">
+                     <font>
+                        <Font name="System Bold" size="25.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="13.0" layoutY="81.0" prefHeight="19.0" prefWidth="207.0" text="Nombre de machines non attribuées" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
@@ -99,14 +124,14 @@
                         <Font name="System Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Label layoutX="13.0" layoutY="84.0" prefHeight="19.0" prefWidth="195.0" text="Nombre de machines en stock" textFill="#00000080">
+                  <Label layoutX="13.0" layoutY="81.0" prefHeight="19.0" prefWidth="195.0" text="Nombre de machines en stock" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </Label>
                </children>
             </AnchorPane>
-             <HBox fx:id="hbAlert" alignment="CENTER" fillHeight="false" prefHeight="110.0" prefWidth="159.0">
+             <HBox fx:id="hbAlert" alignment="CENTER" fillHeight="false" prefHeight="80.0" prefWidth="159.0" HBox.hgrow="ALWAYS">
                  <children>
                      <TextFlow prefHeight="16.0" prefWidth="165.0" styleClass="alert, alert-success" textAlignment="CENTER">
                          <children>
@@ -116,7 +141,6 @@
                      </TextFlow>
                  </children>
              </HBox>
-            <MFXProgressSpinner id="determinateSpinner" fx:id="progressSpinImport" minHeight="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="80.0" progress="0.0" />
          </children>
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
@@ -228,7 +252,10 @@
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </JFXButton>
-                              <JFXTextArea fx:id="taPathFile" editable="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" />
+                              <JFXTextArea fx:id="taPathFile" editable="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1">
+                                 <GridPane.margin>
+                                    <Insets bottom="10.0" />
+                                 </GridPane.margin></JFXTextArea>
                            </children>
                               <!-- <children>
                                    <MFXTextField fx:id="tfNumberOfMonths" floatMode="BORDER" floatingText="Nombre de mois" prefWidth="217.0" GridPane.rowIndex="3" />
@@ -237,6 +264,7 @@
                                    <MFXComboBox fx:id="cbPaymentPlan" floatMode="BORDER" floatingText="PP" prefHeight="40.0" prefWidth="201.0" />
                                </children>-->
                            </GridPane>
+                        <MFXProgressSpinner id="determinateSpinner" fx:id="progressSpinImport" layoutX="184.0" layoutY="224.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="70.0" progress="0.0" />
                        </children>
                    </AnchorPane>
                      <AnchorPane fx:id="apaneDetails" maxHeight="-Infinity" maxWidth="306.0" prefHeight="524.0" prefWidth="306.0" style="-fx-background-color: white; -fx-background-radius: 3; -fx-border-raduis: 3; -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.15), 6.0, 0.7, 0.0,1.5);">

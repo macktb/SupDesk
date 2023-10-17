@@ -66,9 +66,9 @@ public class DesktopAppApplication implements CommandLineRunner {
 		Computer computer9 = new Computer("SN009", "Toshiba", 275000, "RAM: 4 GB ; HDD: 1T; Processeur: i5 ");
 		Computer computer10 = new Computer("SN010", "Toshiba", 275000, "RAM: 4 GB ; HDD: 1T; Processeur: i5 ");
 
-//		computerService.addAllComputers(List.of(computer1, computer2, computer3, computer4, computer5, computer6, computer7, computer8, computer9, computer10));
+		computerService.addAllComputers(List.of(computer1, computer2, computer3, computer4, computer5, computer6, computer7, computer8, computer9, computer10));
 //		computerService.addComputer("SN006", "Asus", 400000, "RAM: 8 GB ; HDD: 1T; Processeur: i");
-		computerService.addAllComputers(List.of(computer5, computer6));
+//		computerService.addAllComputers(List.of(computer5, computer6));
 
 		PaymentPlan paymentPlan1 = new PaymentPlan(5, 200000);
 		PaymentPlan paymentPlan2 = new PaymentPlan(4, 200000);

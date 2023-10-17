@@ -76,8 +76,12 @@ public class ComputerService {
         return computerRepository.countByIsSold(true);
     }
 
-    public long getNumberOfUnsoldComputers() {
-        return computerRepository.countByIsSold(false);
+    public long getNumberOfRentedComputers() {
+        return computerRepository.countByIsRented(true);
+    }
+
+    public long getNumberOfUnassignedComputers() {
+        return computerRepository.countByIsSoldAndIsRented(false, false);
     }
 
     public List<Computer> getUntakenComputers(String mark) {
