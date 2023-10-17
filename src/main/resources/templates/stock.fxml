@@ -257,12 +257,6 @@
                                     <Insets bottom="10.0" />
                                  </GridPane.margin></JFXTextArea>
                            </children>
-                              <!-- <children>
-                                   <MFXTextField fx:id="tfNumberOfMonths" floatMode="BORDER" floatingText="Nombre de mois" prefWidth="217.0" GridPane.rowIndex="3" />
-                                   <MFXTextField fx:id="tfAmount" floatMode="BORDER" floatingText="Montant" prefWidth="217.0" GridPane.rowIndex="2" />
-                                   <Separator prefWidth="200.0" GridPane.rowIndex="1" />
-                                   <MFXComboBox fx:id="cbPaymentPlan" floatMode="BORDER" floatingText="PP" prefHeight="40.0" prefWidth="201.0" />
-                               </children>-->
                            </GridPane>
                         <MFXProgressSpinner id="determinateSpinner" fx:id="progressSpinImport" layoutX="185.0" layoutY="224.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="70.0" progress="0.0" />
                        </children>
