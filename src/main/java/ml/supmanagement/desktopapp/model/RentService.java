@@ -26,6 +26,11 @@ public class RentService {
         return rentRepository.save(rent);
     }
 
+    public Rent addRent(LocalDate rentalStartDate, LocalDate rentalEndDate, Employee employee, Computer computer) {
+        Rent rent = new Rent(rentalStartDate, rentalEndDate, employee, computer);
+        return rentRepository.save(rent);
+    }
+
     public void addAllRents(List<Rent> rents) {
         rentRepository.saveAll(rents);
     }
@@ -40,6 +45,10 @@ public class RentService {
 
     public List<Rent> getRentByEmployee(Employee employee) {
         return rentRepository.findByEmployee(employee);
+    }
+
+    public List<Rent> getRentByComputer(Computer computer) {
+        return rentRepository.findByComputer(computer);
     }
 
     public List<Rent> getRentByEmployeeAndComputer(Employee employee, Computer computer) {

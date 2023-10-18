@@ -187,6 +187,25 @@ public class ComputerService {
         }
     }
 
+    public void rentComputer(String serialNumber, Long matricule, LocalDate rentalStartDate, LocalDate rentalEndDate) {
+        Computer storedComputer = findComputerBySerialNumber(serialNumber);
+        if (storedComputer != null) {
+            Employee employee = employeeService.findEmployeeById(matricule);
+            storedComputer.setUser( employee);
+            if (rentalEndDate == null) {
+                storedComputer.setRented(true);
+                Rent rent = rentService.addRent(rentalStartDate, employee, storedComputer);
+            } else {
+                Rent rent = rentService.addRent(rentalStartDate, rentalEndDate, employee, storedComputer);
+            }
+            computerRepository.save(storedComputer); // update
+//            employee.getComputers().add(storedComputer); // stock the computer to the list of student's computer
+//            employee.getRents().add(rent);
+        } else {
+            System.out.println("ERROR: rent computer--------------");
+        }
+    }
+
     public long getRentalCountByComputer(Computer computer) {
         return rentService.countByComputer(computer);
     }

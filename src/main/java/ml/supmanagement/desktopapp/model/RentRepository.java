@@ -14,6 +14,7 @@ import java.util.List;
 @Repository
 public interface RentRepository extends JpaRepository<Rent, Long> {
     List<Rent> findByEmployee(Employee employee);
+    List<Rent> findByComputer(Computer computer);
 
     List<Rent> findByEmployeeAndComputer(Employee employee, Computer computer);
 

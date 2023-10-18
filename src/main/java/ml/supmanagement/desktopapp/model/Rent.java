@@ -31,6 +31,13 @@ public class Rent {
         this.computer = computer;
     }
 
+    public Rent(LocalDate rentalStartDate, LocalDate rentalEndDate, Employee employee, Computer computer) {
+        this.rentalStartDate = rentalStartDate;
+        this.rentalEndDate = rentalEndDate;
+        this.employee = employee;
+        this.computer = computer;
+    }
+
     public Long getId() {
         return id;
     }

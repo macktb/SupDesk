@@ -204,7 +204,7 @@ public class StockController implements Initializable {
                                 employee = (Employee) newValue.getUser();
                                 lbNames.setText(String.valueOf(employee));
                                 lbBirthday.setText(String.valueOf(employee.getBirthday()));
-                                rentals = rentService.getRentByEmployeeAndComputer(employee, newValue);
+                                rentals = rentService.getRentByComputer(newValue);
                                 lvRental.setItems(FXCollections.observableArrayList(rentals));
                             }
                         } else {
@@ -411,6 +411,11 @@ public class StockController implements Initializable {
             AppUtil.getGuiController().showNotification(
                     "Paiement de " + count + " mois effectué(s) avec succès \n" + payment.getStudent() +"\n" + sb);
         }
+    }
+
+    @FXML
+    void handleEndRental(ActionEvent event) {
+
     }
 
     private void disablePaid() {

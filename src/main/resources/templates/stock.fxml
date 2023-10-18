@@ -351,6 +351,14 @@
                                     <Tooltip text="Payer" />
                                  </tooltip>
                               </JFXButton>
+                              <JFXButton layoutX="103.0" layoutY="10.0" onAction="#handleEndRental" style="-fx-background-color: #1900ff;" styleClass="fab2" textFill="#fffefe">
+                                 <graphic>
+                                    <FontIcon iconColor="#fff" iconLiteral="fas-check" iconSize="15" />
+                                 </graphic>
+                                 <tooltip>
+                                    <Tooltip text="Payer" />
+                                 </tooltip>
+                              </JFXButton>
                               <JFXButton onAction="#handlePrint" style="-fx-background-color: #F39C12;" styleClass="fab2" textFill="#fffefe">
                                   <graphic>
                                          <FontIcon iconColor="#fff" iconLiteral="fas-print" iconSize="15" />

@@ -46,6 +46,8 @@ public class SellDialogController implements Initializable {
     @FXML
     private HBox hbPayment;
     @FXML
+    private HBox hbRental;
+    @FXML
     private MFXComboBox<String> cbSellType;
     @FXML
     private MFXComboBox<PaymentPlan> cbPaymentPlan;
@@ -54,6 +56,8 @@ public class SellDialogController implements Initializable {
 
     @FXML
     private MFXDatePicker dpRentalStartDate;
+    @FXML
+    private MFXDatePicker dpRentalEndDate;
 
     @FXML
     private MFXButton btnValid;
@@ -127,7 +131,8 @@ public class SellDialogController implements Initializable {
             content = "Vente effectuée avec succès !";
         } else { // Location
             LocalDate rentStartDate = dpRentalStartDate.getValue();
-            this.computerService.rentComputer(serialNumber, matricule, rentStartDate);
+            LocalDate rentEndDate = dpRentalEndDate.getValue();
+            this.computerService.rentComputer(serialNumber, matricule, rentStartDate, rentEndDate);
             content = "Location effectuée avec succès !";
         }
         stageDialog.close();
@@ -197,6 +202,10 @@ public class SellDialogController implements Initializable {
 
     public HBox getHbPayment() {
         return hbPayment;
+    }
+
+    public HBox getHbRental() {
+        return hbRental;
     }
 
     public MFXDatePicker getDpRentalStartDate() {
