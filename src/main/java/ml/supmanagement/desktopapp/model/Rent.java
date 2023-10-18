@@ -81,7 +81,7 @@ public class Rent {
     @Override
     public String toString() {
         return rentalEndDate == null ?
-                id + " " + employee.getUsername() + " D.:" + rentalStartDate :
-                id + " " + employee.getUsername() + " D.:" + rentalStartDate + " E.:" + rentalEndDate;
+                employee.getUsername() + " D.:" + rentalStartDate :
+                employee.getUsername() + " D.:" + rentalStartDate + " E.:" + rentalEndDate;
     }
 }

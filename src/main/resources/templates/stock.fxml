@@ -336,10 +336,10 @@
                               </Label>
                                  </children>
                              </GridPane>
-                        <StackPane layoutX="16.0" layoutY="301.0" prefHeight="206.0" prefWidth="274.0">
+                        <StackPane layoutX="3.0" layoutY="303.0" prefHeight="215.0" prefWidth="300.0">
                            <children>
-                              <MFXCheckListView fx:id="lvRental" layoutX="10.0" layoutY="10.0" prefHeight="206.0" prefWidth="274.0" />
-                              <MFXCheckListView fx:id="lvPayment" prefHeight="206.0" prefWidth="274.0" />
+                              <MFXCheckListView fx:id="lvRental" layoutX="10.0" layoutY="10.0" prefHeight="216.0" prefWidth="291.0" />
+                              <MFXCheckListView fx:id="lvPayment" prefHeight="216.0" prefWidth="291.0" />
                            </children></StackPane>
                         <HBox alignment="TOP_RIGHT" layoutX="105.0" layoutY="263.0" prefHeight="40.0" prefWidth="181.0" spacing="5.0">
                            <children>

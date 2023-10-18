@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -92,8 +93,19 @@ public class ComputerService {
         return computerRepository.findByUser(student);
     }
 
-    public List<Computer> getUnrentedComputer() { // student
+    public List<Computer> getUnrentedComputer() { //
         return computerRepository.findByIsRented(false);
+    }
+
+    public List<Computer> getUnrentedComputerStudent() { // student
+        List<Computer> result = new ArrayList<>();
+        List<Computer> unrentedComputers = computerRepository.findByIsRented(false);
+        for (Computer computer : unrentedComputers) {
+            if (computer.getUser() == null || computer.getUser() instanceof Student) {
+                result.add(computer);
+            }
+        }
+        return result;
     }
 
     public List<Computer> getUnsoldComputer() {

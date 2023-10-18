@@ -206,6 +206,7 @@ public class StockController implements Initializable {
                                 lbBirthday.setText(String.valueOf(employee.getBirthday()));
                                 rentals = rentService.getRentByComputer(newValue);
                                 lvRental.setItems(FXCollections.observableArrayList(rentals));
+                                disableRentals();
                             }
                         } else {
                             lbNames.setText("");
@@ -429,6 +430,14 @@ public class StockController implements Initializable {
         }
     }
 
+    private void disableRentals() {
+        for (Integer i : lvRental.getCells().keySet()) {
+            MFXCheckListCell<Rent> cell = lvRental.getCell(i);
+            Rent rent = cell.getData();
+            cell.setDisable(rent.getRentalEndDate() != null);
+        }
+    }
+
     @FXML
     void handlePrint(ActionEvent event) {
 
@@ -447,11 +456,15 @@ public class StockController implements Initializable {
             tvStock.getItems().clear();
             tvStock.getItems().addAll(computerService.getUnsoldComputer());
         } else { // Etudiant
-            tcPaidAmount.setCellValueFactory(cellData -> new SimpleObjectProperty<>(
-                    paymentService.getPaidAmountByStudentByComputer((Student) cellData.getValue().getUser(), cellData.getValue()))
+            tcPaidAmount.setCellValueFactory(cellData ->
+                    new SimpleObjectProperty<>(paymentService.getPaidAmountByStudentByComputer(
+                            cellData.getValue().getUser() instanceof Student ?
+                                    (Student) cellData.getValue().getUser() :
+                                    null
+                            , cellData.getValue()))
             );
             tvStock.getItems().clear();
-            tvStock.getItems().addAll(computerService.getUnrentedComputer());
+            tvStock.getItems().addAll(computerService.getUnrentedComputerStudent());
         }
         tcUpdate.setCellFactory(param -> new ButtonCell("eli-edit", "Modifier", tvStock));
 
