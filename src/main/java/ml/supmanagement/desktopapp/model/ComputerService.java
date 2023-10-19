@@ -203,8 +203,8 @@ public class ComputerService {
         Computer storedComputer = findComputerBySerialNumber(serialNumber);
         if (storedComputer != null) {
             Employee employee = employeeService.findEmployeeById(matricule);
-            storedComputer.setUser( employee);
             if (rentalEndDate == null) {
+                storedComputer.setUser( employee);
                 storedComputer.setRented(true);
                 Rent rent = rentService.addRent(rentalStartDate, employee, storedComputer);
             } else {
@@ -216,6 +216,15 @@ public class ComputerService {
         } else {
             System.out.println("ERROR: rent computer--------------");
         }
+    }
+
+    public Rent endComputerRental(Long id) {
+        Rent rent = rentService.endRental(id);
+        Computer storedComputer = rent.getComputer();
+        storedComputer.setUser(null);
+        storedComputer.setRented(false);
+        computerRepository.save(storedComputer);
+        return rent;
     }
 
     public long getRentalCountByComputer(Computer computer) {

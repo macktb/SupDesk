@@ -1,5 +1,6 @@
 package ml.supmanagement.desktopapp.controller;
 
+import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextArea;
 import io.github.palexdev.materialfx.beans.NumberRange;
 import io.github.palexdev.materialfx.controls.MFXCheckListView;
@@ -64,6 +65,12 @@ public class StockController implements Initializable {
     private HBox hbAlert;
     @FXML
     private Text textAlert;
+
+    @FXML
+    private JFXButton btnPay;
+    @FXML
+    private JFXButton btnEndRental;
+
     @FXML
     private MFXProgressSpinner progressSpinImport;
     @FXML
@@ -156,23 +163,24 @@ public class StockController implements Initializable {
         hbAlert.setVisible(false);
         resetDetails();
         tcRentalCount.setVisible(false);
+        btnEndRental.setVisible(false);
         cbUser.setOnAction(actionEvent -> {
             if (cbUser.getValue().equals("Employé")) {
-                System.out.println("Employee");
                 tcUser.setText("ÉMPLOYÉ");
                 tcRentalCount.setVisible(true);
                 tcPaidAmount.setVisible(false);
                 lbServiceType.setText("Locations");
+                btnEndRental.setVisible(true);
+                btnPay.setVisible(false);
                 lvRental.toFront();
-
             } else { // Etudiant
-                System.out.println("Etudiant");
                 tcUser.setText("ÉTUDIANT");
                 tcRentalCount.setVisible(false);
                 tcPaidAmount.setVisible(true);
                 lbServiceType.setText("Paiements");
+                btnEndRental.setVisible(false);
+                btnPay.setVisible(true);
                 lvPayment.toFront();
-
             }
             loadTableStock();
         });
@@ -204,9 +212,6 @@ public class StockController implements Initializable {
                                 employee = (Employee) newValue.getUser();
                                 lbNames.setText(String.valueOf(employee));
                                 lbBirthday.setText(String.valueOf(employee.getBirthday()));
-                                rentals = rentService.getRentByComputer(newValue);
-                                lvRental.setItems(FXCollections.observableArrayList(rentals));
-                                disableRentals();
                             }
                         } else {
                             lbNames.setText("");
@@ -219,7 +224,11 @@ public class StockController implements Initializable {
                             if (lvRental.getItems() != null) {
                                 lvRental.getItems().clear();
                             }
+
                         }
+                        rentals = rentService.getRentByComputer(newValue);
+                        lvRental.setItems(FXCollections.observableArrayList(rentals));
+                        disableRentals();
                         showPaneDetail(apaneDetails);
                     }
                 }
@@ -416,7 +425,19 @@ public class StockController implements Initializable {
 
     @FXML
     void handleEndRental(ActionEvent event) {
-
+        Rent rent = null;
+        for (Integer i : lvRental.getCells().keySet()) {
+            MFXCheckListCell<Rent> cell = lvRental.getCell(i);
+            if (cell.isSelected()) {
+                rent = cell.getData();
+                rent = computerService.endComputerRental(rent.getId());
+                cell.setDisable(true);
+            }
+        }
+        loadTableStock();
+        if (rent != null) {
+            AppUtil.getGuiController().showNotification("Location terminée avec succès \n" + rent);
+        }
     }
 
     private void disablePaid() {

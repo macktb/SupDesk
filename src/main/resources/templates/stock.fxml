@@ -336,27 +336,14 @@
                               </Label>
                                  </children>
                              </GridPane>
-                        <StackPane layoutX="3.0" layoutY="303.0" prefHeight="215.0" prefWidth="300.0">
-                           <children>
-                              <MFXCheckListView fx:id="lvRental" layoutX="10.0" layoutY="10.0" prefHeight="216.0" prefWidth="291.0" />
-                              <MFXCheckListView fx:id="lvPayment" prefHeight="216.0" prefWidth="291.0" />
-                           </children></StackPane>
                         <HBox alignment="TOP_RIGHT" layoutX="105.0" layoutY="263.0" prefHeight="40.0" prefWidth="181.0" spacing="5.0">
                            <children>
-                              <JFXButton onAction="#handlePay" style="-fx-background-color: #00a2ff;" styleClass="fab2" textFill="#fffefe">
-                                  <graphic>
-                                          <FontIcon iconColor="#fff" iconLiteral="fab-paypal" iconSize="15" />
-                                  </graphic>
-                                 <tooltip>
-                                    <Tooltip text="Payer" />
-                                 </tooltip>
-                              </JFXButton>
-                              <JFXButton layoutX="103.0" layoutY="10.0" onAction="#handleEndRental" style="-fx-background-color: #1900ff;" styleClass="fab2" textFill="#fffefe">
+                              <JFXButton fx:id="btnEndRental" layoutX="103.0" layoutY="10.0" onAction="#handleEndRental" style="-fx-background-color: #1900ff;" styleClass="fab2" textFill="#fffefe">
                                  <graphic>
                                     <FontIcon iconColor="#fff" iconLiteral="fas-check" iconSize="15" />
                                  </graphic>
                                  <tooltip>
-                                    <Tooltip text="Payer" />
+                                    <Tooltip text="Mettre fin" />
                                  </tooltip>
                               </JFXButton>
                               <JFXButton onAction="#handlePrint" style="-fx-background-color: #F39C12;" styleClass="fab2" textFill="#fffefe">
@@ -367,8 +354,21 @@
                                     <Tooltip text="Imprimer" />
                                  </tooltip>
                               </JFXButton>
+                              <JFXButton fx:id="btnPay" onAction="#handlePay" style="-fx-background-color: #00a2ff;" styleClass="fab2" textFill="#fffefe">
+                                  <graphic>
+                                          <FontIcon iconColor="#fff" iconLiteral="fab-paypal" iconSize="15" />
+                                  </graphic>
+                                 <tooltip>
+                                    <Tooltip text="Payer" />
+                                 </tooltip>
+                              </JFXButton>
                            </children>
                         </HBox>
+                        <StackPane layoutX="3.0" layoutY="303.0" prefHeight="215.0" prefWidth="300.0">
+                           <children>
+                              <MFXCheckListView fx:id="lvRental" layoutX="10.0" layoutY="10.0" prefHeight="216.0" prefWidth="291.0" />
+                              <MFXCheckListView fx:id="lvPayment" prefHeight="216.0" prefWidth="291.0" />
+                           </children></StackPane>
                          </children>
                      </AnchorPane>
                </children>

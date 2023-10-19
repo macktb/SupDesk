@@ -66,6 +66,17 @@ public class RentService {
         }
     }
 
+    public Rent endRental(Long id) {
+        Rent storedRent = findRentById(id);
+        if (storedRent != null) {
+            storedRent.setRentalEndDate(LocalDate.now());
+            return rentRepository.save(storedRent);
+        } else {
+            System.out.println("ERROR : update RENT--------------");
+            return null;
+        }
+    }
+
     public long countByComputer(Computer computer) {
         return rentRepository.countByComputer(computer);
     }
