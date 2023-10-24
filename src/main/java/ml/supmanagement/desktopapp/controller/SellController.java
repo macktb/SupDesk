@@ -2,6 +2,7 @@ package ml.supmanagement.desktopapp.controller;
 
 import com.jfoenix.controls.JFXButton;
 import io.github.palexdev.materialfx.controls.MFXComboBox;
+import io.github.palexdev.materialfx.controls.MFXDatePicker;
 import io.github.palexdev.materialfx.controls.MFXTextField;
 import io.github.palexdev.materialfx.dialogs.AbstractMFXDialog;
 import io.github.palexdev.materialfx.dialogs.MFXStageDialog;
@@ -81,14 +82,16 @@ public class SellController implements Initializable {
     private GuiController guiController;
     private List<Computer> untakenComputers;
     private final StudentService studentService;
+    private final EmployeeService employeeService;
     private final ComputerService computerService;
     private final PaymentPlanService paymentPlanService;
     private List<PaymentPlan> paymentPlans;
     private  Validator validator;
 
     @Autowired
-    public SellController(StudentService studentService, ComputerService computerService, PaymentPlanService paymentPlanService) {
+    public SellController(StudentService studentService, EmployeeService employeeService, ComputerService computerService, PaymentPlanService paymentPlanService) {
         this.studentService = studentService;
+        this.employeeService = employeeService;
         this.computerService = computerService;
         this.paymentPlanService = paymentPlanService;
     }
@@ -139,7 +142,85 @@ public class SellController implements Initializable {
                 })
                 .decorates(tfNumberOfMonths)
                 .immediate();
+    }
 
+    private void validateInput(Validator validator, MFXTextField tfUser, MFXDatePicker dpRentalStartDate) {
+        validator.createCheck()
+                .dependsOn("matricule", tfUser.textProperty())
+                .withMethod(c -> {
+                    if (tfUser.getText().isEmpty() || tfUser.getText().isBlank()) {
+                        c.warn("Matricule est obligatoire");
+                    } else if (!tfUser.getText().matches("\\d+")) {
+                        c.warn("Matricule invalide (doit être numerique)");
+                    } else if (employeeService.findEmployeeById(Long.parseLong(tfUser.getText())) == null) {
+                        c.warn("Matricule inexistant!");
+                    }
+                })
+                .decorates(tfUser)
+                .immediate();
+
+        validator.createCheck()
+                .dependsOn("rentalStartDate", dpRentalStartDate.textProperty())
+                .withMethod(c -> {
+                    if (dpRentalStartDate.getText().isEmpty() || dpRentalStartDate.getText().isBlank()) {
+                        c.warn("Date est obligatoire");
+                    }
+                })
+                .decorates(dpRentalStartDate)
+                .immediate();
+    }
+
+    private void validateInput(Validator validator, MFXTextField tfUser, MFXComboBox<String> cbSellType, MFXComboBox<PaymentPlan> cbPaymentPlan, MFXComboBox<Integer> cbAdvance) {
+        validator.createCheck()
+                .dependsOn("matricule", tfUser.textProperty())
+                .withMethod(c -> {
+                    if (tfUser.getText().isEmpty() || tfUser.getText().isBlank()) {
+                        c.warn("Matricule est obligatoire");
+                    } else if (!tfUser.getText().matches("\\d+")) {
+                        c.warn("Matricule invalide (doit être numerique)");
+                    } else if (studentService.findStudentByMatricule(Long.parseLong(tfUser.getText())) == null) {
+                        c.warn("Matricule inexistant!");
+                    } else if (studentService.findStudentByMatricule(Long.parseLong(tfUser.getText())) != null &&
+                            !computerService.hasStudentPaidOldMachines(studentService.findStudentByMatricule(Long.parseLong(tfUser.getText())))) {
+                        c.warn("L'étudiant a déjà un ordi à payer");
+                    }
+                })
+                .decorates(tfUser)
+                .immediate();
+
+        validator.createCheck()
+                .dependsOn("sellType", cbSellType.valueProperty())
+                .withMethod(c -> {
+                    if (cbSellType.getValue() == null) {
+                        c.warn("Type de vente est obligatoire");
+                    }
+                })
+                .decorates(cbSellType)
+                .immediate();
+
+        validator.createCheck()
+                .dependsOn("paymentPlan", cbPaymentPlan.valueProperty())
+                .dependsOn("paymentPlanV", cbPaymentPlan.visibleProperty())
+                .withMethod(c -> {
+                    boolean isVisible = c.get("paymentPlanV");
+                    if (isVisible && cbPaymentPlan.getValue() == null) {
+                        c.warn("Plan de paiement est obligatoire");
+                    }
+                })
+                .decorates(cbPaymentPlan)
+                .immediate();
+
+        validator.createCheck()
+                .dependsOn("advance", cbAdvance.valueProperty())
+                .dependsOn("advanceV", cbAdvance.visibleProperty())
+                .withMethod(c -> {
+                    boolean isVisible = c.get("advanceV");
+                    if (isVisible && cbAdvance.getValue() == null) {
+                        c.warn("Avance est obligatoire");
+                    }
+                })
+                .decorates(cbAdvance)
+                .immediate();
     }
 
     public void loadTableStock(String mark) {
@@ -196,7 +277,7 @@ public class SellController implements Initializable {
         this.guiController = guiController;
     }
 
-    public void showSellDialog(String serialNumber, String mark, long price) {
+    public void showServiceDialog(String serviceType, String serialNumber, String mark, long price) {
         AbstractMFXDialog dialog;
         MFXStageDialog stageDialog;
         SellDialogController controller;
@@ -205,9 +286,25 @@ public class SellController implements Initializable {
             loader.setControllerFactory(aClass -> MainApp.getApplicationContext().getBean(aClass));
             dialog = loader.load();
             controller = loader.getController();
+            controller.getLbTitle().setText(serviceType);
             controller.getTfSerialNumber().setText(serialNumber);
             controller.getTfMark().setText(mark);
             controller.getTfPrice().setText(String.valueOf(price));
+            Validator validator = new Validator();
+            controller.getBtnValid().disableProperty().bind(validator.containsWarningsProperty());
+            if (serviceType.equals("Vente")) {
+                controller.getTfUser().setPromptText("Etudiant");
+                validateInput(validator, controller.getTfUser(), controller.getCbSellType(), controller.getCbPaymentPlan(), controller.getCbAdvance());
+                controller.getHbPayment().toFront();
+                controller.getHbPayment().setVisible(true);
+                controller.getHbRental().setVisible(false);
+            } else { // Location
+                controller.getTfUser().setPromptText("Employée");
+                validateInput(validator, controller.getTfUser(), controller.getDpRentalStartDate());
+                controller.getHbRental().toFront();
+                controller.getHbRental().setVisible(true);
+                controller.getHbPayment().setVisible(false);
+            }
         } catch (IOException e) {
             e.printStackTrace();
             return;

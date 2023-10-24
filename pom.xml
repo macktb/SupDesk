@@ -107,6 +107,11 @@
 			<artifactId>validatorfx</artifactId>
 			<version>0.4.2</version>
 		</dependency>
+		<dependency>
+			<groupId>org.update4j</groupId>
+			<artifactId>update4j</artifactId>
+			<version>1.5.9</version>
+		</dependency>
 	</dependencies>
 
 	<build>

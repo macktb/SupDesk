@@ -14,8 +14,10 @@ import ml.supmanagement.desktopapp.controller.ContentController;
 import org.kordamp.bootstrapfx.BootstrapFX;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
+import org.update4j.Configuration;
 
 import java.io.IOException;
+import java.net.URL;
 
 /**
  * @author Mack_TB
@@ -26,6 +28,7 @@ import java.io.IOException;
 public class MainApp extends Application {
     private static ConfigurableApplicationContext applicationContext;
     private static Stage primaryStage;
+//    private Configuration config;
 
     @Override
     public void init() throws Exception {
@@ -77,4 +80,9 @@ public class MainApp extends Application {
 //        LauncherImpl.launchApplication(MainApp.class, MainAppPreloader.class, args);
         launch();
     }
+
+   /* public void readConfig() {
+        URL configUrl = new URL("https://github.com/Rutzno/SupDesk/tree/main/config.xml");
+
+    }*/
 }

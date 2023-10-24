@@ -21,7 +21,7 @@ public class Student extends User {
     private LocalDate birthday;
     private char sex;*/
     private String level; // as L1, L2, ...
-    @OneToMany(mappedBy = "student", cascade = CascadeType.DETACH)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.DETACH)
     private List<Computer> computers;
     @OneToMany(mappedBy = "student", cascade = CascadeType.ALL)
     private List<Payment> payments = new ArrayList<>();
@@ -47,46 +47,6 @@ public class Student extends User {
         super(firstName, lastName, birthday, sex);
         this.level = level;
     }
-
-   /* public Long getMatricule() {
-        return matricule;
-    }
-
-    public void setMatricule(Long matricule) {
-        this.matricule = matricule;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public LocalDate getBirthday() {
-        return birthday;
-    }
-
-    public void setBirthday(LocalDate birthday) {
-        this.birthday = birthday;
-    }
-
-    public char getSex() {
-        return sex;
-    }
-
-    public void setSex(char sex) {
-        this.sex = sex;
-    }*/
 
     public Long getMatricule() {
         return super.getId();

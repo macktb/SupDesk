@@ -10,6 +10,7 @@ import javax.persistence.ManyToOne;
  * @since 18/11/2021
  * @version 1.0.1
  */
+
 @Entity
 public class Computer {
     @Id
@@ -17,9 +18,12 @@ public class Computer {
     private String mark;
     private String description;
     private long price;
-    @ManyToOne
+    /*@ManyToOne
     @JoinColumn(name = "student_id")
-    private Student student;
+    private Student student;*/
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
     private boolean isSold;
     private boolean isRented;
 
@@ -33,9 +37,10 @@ public class Computer {
         this.price = price;
     }
 
-    public Computer(String serialNumber, String mark, long price, Student student) {
+    public Computer(String serialNumber, String mark, long price, User user) {
         this(serialNumber, mark, price);
-        this.student = student;
+//        this.student = student;
+        this.user = user;
     }
 
     public Computer(String serialNumber, String mark, long price, String description) {
@@ -75,12 +80,20 @@ public class Computer {
         this.price = price;
     }
 
-    public Student getStudent() {
+    /*public Student getStudent() {
         return student;
     }
 
     public void setStudent(Student student) {
         this.student = student;
+    }*/
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public boolean isSold() {
@@ -97,6 +110,11 @@ public class Computer {
 
     public void setRented(boolean rented) {
         isRented = rented;
+    }
+
+    @Override
+    public String toString() {
+        return serialNumber + "\t" + mark + " \t" + price;
     }
 }
 

@@ -20,6 +20,7 @@ public abstract class User {
     protected LocalDate birthday;
     protected char sex;
     protected String address;
+//    protected long contact;
 
     public User() { }
 

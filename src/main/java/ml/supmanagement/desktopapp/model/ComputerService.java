@@ -8,6 +8,8 @@ import org.springframework.batch.core.repository.JobRestartException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -21,19 +23,23 @@ import java.util.Objects;
 public class ComputerService {
     private final ComputerRepository computerRepository;
     private final StudentService studentService;
+    private final EmployeeService employeeService;
     private final PaymentService paymentService;
+    private final RentService rentService;
     @Autowired
     private JobLauncher jobLauncher;
     @Autowired
     private Job computerJob;
 
     @Autowired
-    public ComputerService(ComputerRepository computerRepository, StudentService studentService, PaymentService paymentService/*, JobLauncher jobLauncher, Job job*/) {
+    public ComputerService(ComputerRepository computerRepository, StudentService studentService, EmployeeService employeeService, PaymentService paymentService,/*, JobLauncher jobLauncher, Job job*/RentService rentService) {
         this.computerRepository = computerRepository;
         this.studentService = studentService;
+        this.employeeService = employeeService;
         this.paymentService = paymentService;
         /*this.jobLauncher = jobLauncher;
         this.computerJob = job;*/
+        this.rentService = rentService;
     }
 
     public Computer addComputer(String serialNumber, String mark, long price) {
@@ -71,8 +77,12 @@ public class ComputerService {
         return computerRepository.countByIsSold(true);
     }
 
-    public long getNumberOfUnsoldComputers() {
-        return computerRepository.countByIsSold(false);
+    public long getNumberOfRentedComputers() {
+        return computerRepository.countByIsRented(true);
+    }
+
+    public long getNumberOfUnassignedComputers() {
+        return computerRepository.countByIsSoldAndIsRented(false, false);
     }
 
     public List<Computer> getUntakenComputers(String mark) {
@@ -80,7 +90,26 @@ public class ComputerService {
     }
 
     public List<Computer> getComputerByStudent(Student student) {
-        return computerRepository.findByStudent(student);
+        return computerRepository.findByUser(student);
+    }
+
+    public List<Computer> getUnrentedComputer() { //
+        return computerRepository.findByIsRented(false);
+    }
+
+    public List<Computer> getUnrentedComputerStudent() { // student
+        List<Computer> result = new ArrayList<>();
+        List<Computer> unrentedComputers = computerRepository.findByIsRented(false);
+        for (Computer computer : unrentedComputers) {
+            if (computer.getUser() == null || computer.getUser() instanceof Student) {
+                result.add(computer);
+            }
+        }
+        return result;
+    }
+
+    public List<Computer> getUnsoldComputer() {
+        return computerRepository.findByIsSold(false);
     }
 
     public boolean hasStudentPaidOldMachines(Student student) {
@@ -108,7 +137,6 @@ public class ComputerService {
         } else {
             System.out.println("ERROR: update--------------");
         }
-
     }
 
     public void updateComputer(String serialNumber, String newMark, long newPrice, String newDescription) {
@@ -121,7 +149,6 @@ public class ComputerService {
         } else {
             System.out.println("ERROR: update--------------");
         }
-
     }
 
     // sell a computer with fully payment
@@ -129,7 +156,7 @@ public class ComputerService {
         Computer storedComputer = findComputerBySerialNumber(serialNumber);
         if (storedComputer != null) {
             Student student = studentService.findStudentByMatricule(matricule);
-            storedComputer.setStudent(student);
+            storedComputer.setUser( student);
             storedComputer.setSold(true);
             Payment payment = paymentService.addPayment(storedComputer.getPrice(), student, storedComputer);
             computerRepository.save(storedComputer); // update
@@ -145,7 +172,7 @@ public class ComputerService {
         Computer storedComputer = findComputerBySerialNumber(serialNumber);
         if (storedComputer != null) {
             Student student = studentService.findStudentByMatricule(matricule);
-            storedComputer.setStudent(student);
+            storedComputer.setUser( student);
             storedComputer.setSold(true);
             List<Payment> payments = paymentService.addAllPayments(student, storedComputer, paymentPlan, advance);
             computerRepository.save(storedComputer);
@@ -154,6 +181,54 @@ public class ComputerService {
         } else {
             System.out.println("ERROR: update-------------");
         }
+    }
+
+    // Rent a computer to an employee
+    public void rentComputer(String serialNumber, Long matricule, LocalDate rentalStartDate) {
+        Computer storedComputer = findComputerBySerialNumber(serialNumber);
+        if (storedComputer != null) {
+            Employee employee = employeeService.findEmployeeById(matricule);
+            storedComputer.setUser( employee);
+            storedComputer.setRented(true);
+            Rent rent = rentService.addRent(rentalStartDate, employee, storedComputer);
+            computerRepository.save(storedComputer); // update
+//            employee.getComputers().add(storedComputer); // stock the computer to the list of student's computer
+//            employee.getRents().add(rent);
+        } else {
+            System.out.println("ERROR: rent computer--------------");
+        }
+    }
+
+    public void rentComputer(String serialNumber, Long matricule, LocalDate rentalStartDate, LocalDate rentalEndDate) {
+        Computer storedComputer = findComputerBySerialNumber(serialNumber);
+        if (storedComputer != null) {
+            Employee employee = employeeService.findEmployeeById(matricule);
+            if (rentalEndDate == null) {
+                storedComputer.setUser( employee);
+                storedComputer.setRented(true);
+                Rent rent = rentService.addRent(rentalStartDate, employee, storedComputer);
+            } else {
+                Rent rent = rentService.addRent(rentalStartDate, rentalEndDate, employee, storedComputer);
+            }
+            computerRepository.save(storedComputer); // update
+//            employee.getComputers().add(storedComputer); // stock the computer to the list of student's computer
+//            employee.getRents().add(rent);
+        } else {
+            System.out.println("ERROR: rent computer--------------");
+        }
+    }
+
+    public Rent endComputerRental(Long id) {
+        Rent rent = rentService.endRental(id);
+        Computer storedComputer = rent.getComputer();
+        storedComputer.setUser(null);
+        storedComputer.setRented(false);
+        computerRepository.save(storedComputer);
+        return rent;
+    }
+
+    public long getRentalCountByComputer(Computer computer) {
+        return rentService.countByComputer(computer);
     }
 
     public BatchStatus runBatchJob(String filePath) {

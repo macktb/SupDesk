@@ -2,6 +2,8 @@
 
 <?import com.jfoenix.controls.*?>
 <?import io.github.palexdev.materialfx.controls.*?>
+<?import java.lang.*?>
+<?import javafx.collections.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
@@ -27,7 +29,7 @@
              <Label styleClass="background_pane" text="Stock" textFill="WHITE" />
          </children>
       </HBox>
-      <HBox fillHeight="false" prefHeight="150.0" prefWidth="200.0" spacing="20.0" VBox.vgrow="NEVER">
+      <HBox fillHeight="false" prefHeight="150.0" prefWidth="1100.0" spacing="20.0" VBox.vgrow="NEVER">
          <children>
             <AnchorPane maxWidth="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="220.0" styleClass="cardWhite" HBox.hgrow="NEVER">
                <children>
@@ -47,7 +49,7 @@
                         <Font name="System Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Label layoutX="13.0" layoutY="84.0" prefHeight="19.0" prefWidth="196.0" text="Nombre de machines vendues" textFill="#00000080">
+                  <Label layoutX="13.0" layoutY="79.0" prefHeight="19.0" prefWidth="196.0" text="Nombre de machines vendues" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
@@ -62,17 +64,42 @@
                         <FontIcon iconColor="WHITE" iconLiteral="fas-desktop" iconSize="30" layoutX="28.0" layoutY="48.0" /> <!--iconLiteral="fas-desktop"-->
                      </children>
                   </Pane>
-                  <Label alignment="CENTER_RIGHT" layoutX="95.0" layoutY="5.0" prefHeight="19.0" prefWidth="115.0" text="NON VENDUES" textFill="#00000080">
+                  <Label alignment="CENTER_RIGHT" layoutX="95.0" layoutY="5.0" prefHeight="19.0" prefWidth="115.0" text="LOUEES" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </Label>
-                  <Label fx:id="numberOfUnsoldComputer" alignment="CENTER_RIGHT" layoutX="114.0" layoutY="34.0" prefHeight="36.0" prefWidth="95.0" text="107">
+                  <Label fx:id="numberOfRentedComputer" alignment="CENTER_RIGHT" layoutX="114.0" layoutY="34.0" prefHeight="36.0" prefWidth="95.0" text="107">
                      <font>
                         <Font name="System Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Label layoutX="13.0" layoutY="84.0" prefHeight="19.0" prefWidth="207.0" text="Nombre de machines non vendues" textFill="#00000080">
+                  <Label layoutX="13.0" layoutY="79.0" prefHeight="19.0" prefWidth="207.0" text="Nombre de machines louées" textFill="#00000080">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+            <AnchorPane layoutX="270.0" layoutY="30.0" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="220.0" styleClass="cardWhite">
+               <children>
+                  <Separator layoutX="14.0" layoutY="69.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="6.0" prefWidth="195.0" style="-fx-background-color: #1900ff; -fx-background-radius: 10;" />
+                  <Pane layoutX="19.0" layoutY="-14.0" prefHeight="74.0" prefWidth="90.0" style="-fx-background-radius: 4 4 0 0; -fx-background-color: #1900ff;" styleClass="background_connection">
+                     <children>
+                        <FontIcon iconColor="WHITE" iconLiteral="fas-desktop" iconSize="30" layoutX="28.0" layoutY="48.0" />
+                     </children>
+                  </Pane>
+                  <Label alignment="CENTER_RIGHT" layoutX="95.0" layoutY="5.0" prefHeight="19.0" prefWidth="115.0" text="NON ATTRIBUEE" textFill="#00000080">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="numberOfUnassignedComputer" alignment="CENTER_RIGHT" layoutX="114.0" layoutY="34.0" prefHeight="36.0" prefWidth="95.0" text="107">
+                     <font>
+                        <Font name="System Bold" size="25.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="13.0" layoutY="79.0" prefHeight="19.0" prefWidth="207.0" text="Nombre de machines non attribuées" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
@@ -97,14 +124,14 @@
                         <Font name="System Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Label layoutX="13.0" layoutY="84.0" prefHeight="19.0" prefWidth="195.0" text="Nombre de machines en stock" textFill="#00000080">
+                  <Label layoutX="13.0" layoutY="79.0" prefHeight="19.0" prefWidth="195.0" text="Nombre de machines en stock" textFill="#00000080">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </Label>
                </children>
             </AnchorPane>
-             <HBox fx:id="hbAlert" alignment="CENTER" fillHeight="false" prefHeight="110.0" prefWidth="159.0">
+             <HBox fx:id="hbAlert" alignment="CENTER" fillHeight="false" prefHeight="80.0" prefWidth="159.0" HBox.hgrow="ALWAYS">
                  <children>
                      <TextFlow prefHeight="16.0" prefWidth="165.0" styleClass="alert, alert-success" textAlignment="CENTER">
                          <children>
@@ -114,7 +141,6 @@
                      </TextFlow>
                  </children>
              </HBox>
-            <MFXProgressSpinner id="determinateSpinner" fx:id="progressSpinImport" minHeight="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="80.0" progress="0.0" />
          </children>
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
@@ -130,11 +156,19 @@
                    <children>
                   <HBox alignment="CENTER" maxHeight="45.0" minHeight="45.0" style="-fx-background-radius: 5 5 0 0;" styleClass="background_connection" VBox.vgrow="NEVER">
                      <children>
-                               <Label prefHeight="30.0" prefWidth="550.0" style="-fx-alignment: center; -fx-font-weight: bolder; -fx-font-size: 20;" text="Gestion des Machines" textFill="WHITE">
-                                   <font>
-                                       <Font size="18.0" />
-                                   </font>
-                               </Label>
+                         <MFXComboBox fx:id="cbUser" floatMode="DISABLED" minWidth="-Infinity" prefHeight="40.0" prefWidth="100.0" promptText="Utilisateur">
+                             <items>
+                                 <FXCollections fx:factory="observableArrayList">
+                                     <String fx:value="Employé" />
+                                     <String fx:value="Etudiant" />
+                                 </FXCollections>
+                             </items>
+                         </MFXComboBox>
+                        <Label prefHeight="30.0" prefWidth="550.0" style="-fx-alignment: center; -fx-font-weight: bolder; -fx-font-size: 20;" text="Gestion des Machines" textFill="WHITE">
+                           <font>
+                               <Font size="18.0" />
+                           </font>
+                        </Label>
                         <HBox alignment="CENTER_RIGHT" fillHeight="false" maxWidth="200.0" prefHeight="45.0" prefWidth="105.0" spacing="10.0" HBox.hgrow="ALWAYS">
                            <children>
                                <JFXButton fx:id="btnAdd" buttonType="RAISED" onAction="#handleAdd" prefHeight="35.0" prefWidth="62.0" style="-fx-background-color: #1900ff;" styleClass="fab2" text=" " textFill="WHITE">
@@ -165,12 +199,13 @@
                   </HBox>
                        <TableView fx:id="tvStock" prefWidth="650.0" HBox.hgrow="SOMETIMES" VBox.vgrow="ALWAYS">
                            <columns>
-                               <TableColumn fx:id="tcSerialNumber" minWidth="60.0" prefWidth="111.0" text="Numéro de série" />
-                               <TableColumn fx:id="tcMark" minWidth="20.0" prefWidth="86.0" text="Marque" />
-                               <TableColumn fx:id="tcPrice" minWidth="20.0" prefWidth="107.0" text="Prix" />
-                               <TableColumn fx:id="tcStudent" minWidth="20.0" prefWidth="125.0" text="Etudiant" />
-                               <TableColumn fx:id="tcPaidAmount" minWidth="15.0" prefWidth="104.0" text="Montant payé" />
-                               <TableColumn fx:id="tcUpdate" maxWidth="197.0" prefWidth="115.0" text="Modifier" />
+                               <TableColumn fx:id="tcSerialNumber" minWidth="60.0" prefWidth="120.0" text="NUMÉRO DE SÉRIE" />
+                               <TableColumn fx:id="tcMark" minWidth="60.0" prefWidth="110.0" text="MARQUE" />
+                               <TableColumn fx:id="tcPrice" minWidth="30.0" prefWidth="107.0" text="PRIX" />
+                               <TableColumn fx:id="tcUser" minWidth="60.0" prefWidth="150.0" text="ÉTUDIANT" />
+                               <TableColumn fx:id="tcPaidAmount" minWidth="20.0" prefWidth="107.0" text="MONTANT PAYÉ" />
+                        <TableColumn fx:id="tcRentalCount" minWidth="20.0" prefWidth="120.0" text="NBR DE LOCATIONS" />
+                               <TableColumn fx:id="tcUpdate" maxWidth="197.0" prefWidth="104.0" text="MODIFIER" />
                            </columns>
                            <HBox.margin>
                                <Insets bottom="10.0" />
@@ -217,15 +252,13 @@
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </JFXButton>
-                              <JFXTextArea fx:id="taPathFile" editable="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" />
+                              <JFXTextArea fx:id="taPathFile" editable="false" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1">
+                                 <GridPane.margin>
+                                    <Insets bottom="10.0" />
+                                 </GridPane.margin></JFXTextArea>
                            </children>
-                              <!-- <children>
-                                   <MFXTextField fx:id="tfNumberOfMonths" floatMode="BORDER" floatingText="Nombre de mois" prefWidth="217.0" GridPane.rowIndex="3" />
-                                   <MFXTextField fx:id="tfAmount" floatMode="BORDER" floatingText="Montant" prefWidth="217.0" GridPane.rowIndex="2" />
-                                   <Separator prefWidth="200.0" GridPane.rowIndex="1" />
-                                   <MFXComboBox fx:id="cbPaymentPlan" floatMode="BORDER" floatingText="PP" prefHeight="40.0" prefWidth="201.0" />
-                               </children>-->
                            </GridPane>
+                        <MFXProgressSpinner id="determinateSpinner" fx:id="progressSpinImport" layoutX="185.0" layoutY="224.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="70.0" progress="0.0" />
                        </children>
                    </AnchorPane>
                      <AnchorPane fx:id="apaneDetails" maxHeight="-Infinity" maxWidth="306.0" prefHeight="524.0" prefWidth="306.0" style="-fx-background-color: white; -fx-background-radius: 3; -fx-border-raduis: 3; -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.15), 6.0, 0.7, 0.0,1.5);">
@@ -239,7 +272,7 @@
                                      </Label>
                                  </children>
                              </Pane>
-                             <JFXListView layoutX="7.0" layoutY="52.0" prefHeight="469.0" prefWidth="292.0" />
+                             <JFXListView layoutX="7.0" layoutY="52.0" prefHeight="465.0" prefWidth="292.0" />
 
 
                                                            <GridPane layoutX="41.0" layoutY="58.0" prefHeight="233.0" prefWidth="223.0">
@@ -296,30 +329,46 @@
                               <Label fx:id="lbBirthday" prefHeight="27.0" prefWidth="148.0" text="04/02/2002" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                               <Text fx:id="tDescription" strokeType="OUTSIDE" strokeWidth="0.0" text="RAM: 8 GB ; HDD: 1T; Processeur: i5 " wrappingWidth="133.13671875" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                               <Separator prefHeight="3.0" prefWidth="82.0" GridPane.rowIndex="4" />
-                              <Label prefHeight="35.0" prefWidth="171.0" text="Paiements" GridPane.rowIndex="7">
+                              <Label fx:id="lbServiceType" prefHeight="35.0" prefWidth="171.0" text="Paiements" GridPane.rowIndex="7">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
                               </Label>
                                  </children>
                              </GridPane>
-                        <MFXCheckListView fx:id="lvPayment" layoutX="21.0" layoutY="301.0" prefHeight="206.0" prefWidth="263.0" />
-                        <JFXButton layoutX="187.0" layoutY="477.0" onAction="#handlePay" style="-fx-background-color: #00a2ff;" styleClass="fab50" textFill="#fffefe">
-                            <graphic>
-                                    <FontIcon iconColor="#fff" iconLiteral="fab-paypal" iconSize="15" />
-                            </graphic>
-                           <tooltip>
-                              <Tooltip text="Payer" />
-                           </tooltip>
-                        </JFXButton>
-                        <JFXButton layoutX="242.0" layoutY="477.0" onAction="#handlePrint" style="-fx-background-color: #F39C12;" styleClass="fab50" textFill="#fffefe">
-                            <graphic>
-                                   <FontIcon iconColor="#fff" iconLiteral="fas-print" iconSize="15" />
-                            </graphic>
-                            <tooltip>
-                              <Tooltip text="Imprimer" />
-                           </tooltip>
-                        </JFXButton>
+                        <HBox alignment="TOP_RIGHT" layoutX="105.0" layoutY="263.0" prefHeight="40.0" prefWidth="181.0" spacing="5.0">
+                           <children>
+                              <JFXButton fx:id="btnEndRental" layoutX="103.0" layoutY="10.0" onAction="#handleEndRental" style="-fx-background-color: #1900ff;" styleClass="fab2" textFill="#fffefe">
+                                 <graphic>
+                                    <FontIcon iconColor="#fff" iconLiteral="fas-check" iconSize="15" />
+                                 </graphic>
+                                 <tooltip>
+                                    <Tooltip text="Mettre fin" />
+                                 </tooltip>
+                              </JFXButton>
+                              <JFXButton onAction="#handlePrint" style="-fx-background-color: #F39C12;" styleClass="fab2" textFill="#fffefe">
+                                  <graphic>
+                                         <FontIcon iconColor="#fff" iconLiteral="fas-print" iconSize="15" />
+                                  </graphic>
+                                  <tooltip>
+                                    <Tooltip text="Imprimer" />
+                                 </tooltip>
+                              </JFXButton>
+                              <JFXButton fx:id="btnPay" onAction="#handlePay" style="-fx-background-color: #00a2ff;" styleClass="fab2" textFill="#fffefe">
+                                  <graphic>
+                                          <FontIcon iconColor="#fff" iconLiteral="fab-paypal" iconSize="15" />
+                                  </graphic>
+                                 <tooltip>
+                                    <Tooltip text="Payer" />
+                                 </tooltip>
+                              </JFXButton>
+                           </children>
+                        </HBox>
+                        <StackPane layoutX="3.0" layoutY="303.0" prefHeight="215.0" prefWidth="300.0">
+                           <children>
+                              <MFXCheckListView fx:id="lvRental" layoutX="10.0" layoutY="10.0" prefHeight="216.0" prefWidth="291.0" />
+                              <MFXCheckListView fx:id="lvPayment" prefHeight="216.0" prefWidth="291.0" />
+                           </children></StackPane>
                          </children>
                      </AnchorPane>
                </children>
