@@ -1,8 +1,6 @@
 package ml.supmanagement.supdesk.app.controller;
 
-import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXIconWrapper;
-import io.github.palexdev.materialfx.controls.MFXProgressBar;
 import io.github.palexdev.materialfx.controls.MFXSimpleNotification;
 import io.github.palexdev.materialfx.dialogs.MFXGenericDialog;
 import io.github.palexdev.materialfx.dialogs.MFXGenericDialogBuilder;
@@ -14,14 +12,9 @@ import io.github.palexdev.materialfx.factories.InsetsFactory;
 import io.github.palexdev.materialfx.notifications.MFXNotificationSystem;
 import io.github.palexdev.materialfx.notifications.base.INotification;
 import io.github.palexdev.mfxresources.fonts.MFXFontIcon;
-import javafx.animation.FadeTransition;
-import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
-import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -39,17 +32,11 @@ import javafx.stage.Modality;
 import javafx.util.Duration;
 import ml.supmanagement.supdesk.app.MainApp;
 import ml.supmanagement.supdesk.app.model.AppUtil;
-import org.update4j.Archive;
-import org.update4j.Configuration;
-import org.update4j.FileMetadata;
-import org.update4j.UpdateOptions;
 import org.update4j.inject.Injectable;
 import org.update4j.service.UpdateHandler;
+
 import java.io.IOException;
 import java.net.URL;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.Map;
 import java.util.ResourceBundle;
 
 /**

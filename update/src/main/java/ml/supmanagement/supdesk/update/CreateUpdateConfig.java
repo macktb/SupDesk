@@ -1,12 +1,12 @@
-package ml.supmanagement.supdesk.app;
+package ml.supmanagement.supdesk.update;
 
 import org.update4j.Configuration;
 import org.update4j.FileMetadata;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.Writer;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.PrivateKey;
@@ -29,7 +29,7 @@ public class CreateUpdateConfig {
                         .uri("http://localhost/supdesk/update/target/update-0.0.1-SNAPSHOT-shaded.jar")
 //                        .uri("file:///C:/wamp64/www/supdesk/src/main/resources/static/images/logo_sup_without.png")
                         .path("${user.location}/update/target/update-0.0.1-SNAPSHOT-shaded.jar"))*/
-                /*.file(FileMetadata.readFrom("config.xml")
+               /* .file(FileMetadata.readFrom("config.xml")
                         .uri("http://localhost/supdesk/config.xml")
 //                        .uri("file:///C:/wamp64/www/supdesk/src/main/resources/static/images/logo_sup_without.png")
                         .path("${user.location}/update/target/config.xml"))*/
