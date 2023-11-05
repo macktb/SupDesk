@@ -17,6 +17,12 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+/**
+ * @author Mack_TB
+ * @since 5/11/2023
+ * @version 1.0.0
+ */
+
 public class UpdateApp extends Application {
     @Override
     public void start(Stage stage)  {

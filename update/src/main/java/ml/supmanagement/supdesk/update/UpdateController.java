@@ -24,6 +24,12 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ResourceBundle;
 
+/**
+ * @author Mack_TB
+ * @since 5/11/2023
+ * @version 1.0.0
+ */
+
 public class UpdateController implements Initializable, UpdateHandler, Injectable {
     @FXML
     private Label lbStatus;

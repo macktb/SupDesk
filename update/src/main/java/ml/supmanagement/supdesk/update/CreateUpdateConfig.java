@@ -11,6 +11,12 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.PrivateKey;
 
+/**
+ * @author Mack_TB
+ * @since 5/11/2023
+ * @version 1.0.0
+ */
+
 public class CreateUpdateConfig {
     public static void main(String[] args) throws MalformedURLException {
         PrivateKey key =  null; // load a private key
