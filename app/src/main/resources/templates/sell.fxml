@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXListView?>
+<?import io.github.palexdev.materialfx.controls.MFXComboBox?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.TextFlow?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!--
+* @author Mack_TB
+* @since 18/11/2021
+* @version 1.0.1
+-->
+
+<VBox fx:id="vbRoot" stylesheets="@../static/css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ml.supmanagement.supdesk.app.controller.SellController">
+   <children>
+<!--      <Separator prefWidth="200.0" />-->
+      <HBox alignment="CENTER" styleClass="background_connection"> <!--prefHeight="49.0" prefWidth="600.0"-->
+         <children>
+            <FontIcon iconColor="WHITE" iconSize="33" iconLiteral="eli-screenshot"> <!--iconLiteral="eli-screenshot"-->
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+            </FontIcon>
+            <Label styleClass="background_pane" text="Vente | Louer" textFill="WHITE" />
+         </children>
+      </HBox>
+      <HBox alignment="TOP_CENTER" prefWidth="200.0">
+         <children>
+            <TextField fx:id="tfSearch" maxWidth="-Infinity" prefHeight="35.0" prefWidth="330.0" promptText="Spécifiez la marque de la machine à vendre | allouer" style="-fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.15), 6.0, 0.7, 0.0,1.5);" HBox.hgrow="ALWAYS">
+               <tooltip>
+                  <Tooltip text="Marque" />
+               </tooltip>
+            </TextField>
+            <JFXButton fx:id="btnSearch" onAction="#handleSearch" prefHeight="33.0" prefWidth="105.0" style="-fx-background-radius: 50; -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.15), 6.0, 0.7, 0.0,1.5);" styleClass="background_connection" text="Chercher" textFill="WHITE" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="10.0" right="10.0" />
+               </HBox.margin>
+            </JFXButton>
+         </children>
+         <VBox.margin>
+            <Insets bottom="10.0" top="20.0" />
+         </VBox.margin>
+      </HBox>
+      <HBox fx:id="hbAlert" alignment="TOP_CENTER" prefWidth="200.0">
+         <children>
+            <TextFlow prefWidth="600.0" styleClass="alert, alert-success" textAlignment="CENTER">
+               <children>
+                  <Text styleClass="strong" text="Succès!" />
+                  <Text fx:id="textInfo" text=" Machine ajouté avec succès." />
+               </children>
+            </TextFlow>
+         </children>
+      </HBox>
+      <HBox alignment="TOP_CENTER" prefHeight="480.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox style="-fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.15), 6.0, 0.7, 0.0,1.5); -fx-background-color: white; -fx-background-radius: 3; -fx-border-radius: 3;" HBox.hgrow="ALWAYS">
+               <HBox.margin>
+                  <Insets right="20.0" />
+               </HBox.margin>
+               <children>
+                  <VBox alignment="CENTER" maxHeight="-Infinity" minHeight="45.0" prefHeight="45.0" prefWidth="450.0" style="-fx-background-radius: 5 5 0 0;" styleClass="background_connection" VBox.vgrow="NEVER">
+                     <children>
+                        <Label style="-fx-alignment: center; -fx-font-weight: bolder; -fx-font-size: 20;" text="Machines non vendues" textFill="WHITE" VBox.vgrow="ALWAYS">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <TableView fx:id="tvStock" maxWidth="600.0" prefHeight="509.0" prefWidth="450.0" HBox.hgrow="NEVER">
+                     <columns>
+                        <TableColumn fx:id="tcSerialNumber" minWidth="60.0" prefWidth="125.0" text="NUMERO DE SERIE" />
+                        <TableColumn fx:id="tcMark" minWidth="15.0" prefWidth="115.0" text="MARQUE" />
+                        <TableColumn fx:id="tcPrice" minWidth="15.0" prefWidth="112.0" text="PRIX" />
+                        <TableColumn fx:id="tcSell" minWidth="9.0" prefWidth="55.0" text="VENDRE" />
+                        <TableColumn fx:id="tcAllocate" minWidth="9.0" prefWidth="55.0" text="LOUER" />
+                     </columns>
+                     <HBox.margin>
+                        <Insets bottom="10.0" />
+                     </HBox.margin>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+               </children>
+            </VBox>
+            <AnchorPane maxHeight="330.0" maxWidth="306.0" style="-fx-background-color: white; -fx-background-radius: 3; -fx-border-raduis: 3; -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.15), 6.0, 0.7, 0.0,1.5);" HBox.hgrow="ALWAYS">
+               <children>
+                  <Pane prefHeight="45.0" prefWidth="306.0" style="-fx-background-radius: 5 5 0 0;" styleClass="background_connection">
+                     <children>
+                        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="3.0" prefHeight="45.0" prefWidth="300.0" style="-fx-alignment: center; -fx-font-weight: bolder; -fx-font-size: 20;" text="Plans de paiement" textFill="WHITE">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </Pane>
+                  <JFXListView layoutX="7.0" layoutY="52.0" prefHeight="250.0" prefWidth="292.0" />
+
+                  <JFXButton fx:id="btnAddPP" layoutX="111.0" layoutY="285.0" onAction="#handleAddPP" prefHeight="35.0" prefWidth="84.0" styleClass="background_connection" text="Ajouter" textFill="WHITE">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </JFXButton>
+                  <GridPane layoutX="53.0" layoutY="78.0" prefHeight="198.0" prefWidth="200.0">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <MFXTextField fx:id="tfNumberOfMonths" floatMode="BORDER" floatingText="Nombre de mois" prefWidth="217.0" GridPane.rowIndex="3" />
+                        <MFXTextField fx:id="tfAmount" floatMode="BORDER" floatingText="Montant" prefWidth="217.0" GridPane.rowIndex="2" />
+                        <Separator prefWidth="200.0" GridPane.rowIndex="1" />
+                        <MFXComboBox fx:id="cbPaymentPlan" floatMode="BORDER" floatingText="PP" prefHeight="40.0" prefWidth="201.0" />
+                     </children>
+                  </GridPane>
+               </children>
+            </AnchorPane>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </HBox>
+   </children>
+
+</VBox>

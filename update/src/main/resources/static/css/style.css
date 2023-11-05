@@ -1,0 +1,301 @@
+.background{
+    -fx-background-color: #87cefa;
+}
+
+.background_connection{
+    -fx-background-color: #00a2ff;
+     -fx-effect: dropshadow(gaussian,rgb(0.0,0.0,0.0,0.15),6.0,0.7,0.0,1.5);
+}
+
+.background_pane{
+    -fx-background-color: #00a2ff;
+    -fx-background-radius: 5 5 0 0;
+    -fx-alignment: center;
+    -fx-font-weight: bolder;
+    -fx-font-size: 30;
+}
+
+.raised-button {
+    -fx-background-color: white;
+    -mfx-button-type: raised;
+}
+
+.raised-button .mfx-ripple-generator {
+    -mfx-ripple-color: #E1E1E1;
+}
+
+.raised-button .text {
+    -fx-font-family: Comfortaa-SemiBold;
+    -fx-font-size: 12;
+    -fx-font-weight: bold;
+}
+#custom-ripple {
+    -fx-background-color: #55bbff;
+    -fx-text-fill: white;
+}
+
+#custom-ripple .mfx-ripple-generator {
+    -mfx-animation-speed: 1.5;
+    -mfx-ripple-color: #1900ff;
+}
+.iconwhite{
+     -fx-fill: #fff;
+     -fx-effect: dropshadow(gaussian,rgb(0.0,0.0,0.0,0.15),6.0,0.7,0.0,1.5);
+}
+
+.btn_button:pressed{
+    -fx-background-color:#d09439;
+    -fx-text-fill: #fff;
+}
+.nav-buttonmenu:hover{
+    -fx-background-color:  #F39C12;
+     -fx-font-size: 25;
+     -fx-text-fill: #fff;
+     -fx-color:#fff;
+}
+.nav-buttonmenu{
+   -fx-padding: 20 20 20 20;
+    -fx-background-color:#00a2ff;
+
+}
+.nav-buttonicon:hover{
+    -fx-background-color:  #F39C12;
+}
+.nav-buttonicon {
+    -fx-background-color:#00a2ff;
+    -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.15), 6.0, 0.7, 0.0, 1.5);
+
+}
+.card{
+    -fx-background-color: #00a2ff;
+    -fx-background-radius: 4.0;
+    -fx-effect: dropshadow(gaussian,rgb(0.0,0.0,0.0,0.15),6.0,0.7,0.0,1.5);
+    -fx-padding: 0 0 0 0;
+}
+.fab1{
+    -fx-pref-height:30px;
+    -fx-pref-width:30px;
+    -fx-background-color: #00a2ff;
+    -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.30), 6.0, 0.3, 0,1);
+}
+.fab{
+    -fx-pref-height:30px;
+    -fx-pref-width:30px;
+    -fx-background-color: #00a2ff;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.30), 6.0, 0.3, 0,1);
+}
+.fab2{
+    -fx-pref-height:35px;
+    -fx-pref-width:35px;
+    -fx-background-color: #ff4081;
+    -fx-background-radius: 50px;
+    -fx-border-radius: 50px;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.30), 6.0, 0.3, 0,1);
+}
+.fab50{
+    -fx-pref-height:50px;
+    -fx-pref-width:50px;
+    -fx-background-color: #ff4081;
+    -fx-background-radius: 50px;
+    -fx-border-radius: 50px;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(gaussian, rgba(0.0, 0.0, 0.0, 0.30), 6.0, 0.3, 0,1);
+}
+.cardleft{
+    -fx-background-color: rgb(255,255,255);
+    -fx-background-radius: 4.0;
+    -fx-effect: dropshadow(gaussian,rgb(0.0,0.0,0.0,0.15),6.0,0.7,0.0,1.5);
+    -fx-padding: 16 0 16 0;
+}
+.nav-buttoni:pressed {
+    -fx-background-color:#d09439;
+    -fx-text-fill: #00a2ff;
+    -fx-fill: #00a2ff;
+}
+.nav-button:hover{
+    -fx-background-color:  #F39C12;
+}
+.nav-button {
+    -fx-background-color:#00a2ff;
+
+}
+.nav-button:pressed {
+    -fx-background-color:#d09439;
+    -fx-text-fill: #00a2ff;
+    -fx-fill: #00a2ff;
+}
+.nav-button:focused {
+    -fx-background-color: #F39C12;
+    -fx-border-color:CDD1D6;
+    -fx-border-width: 0px 0px 0px 3px
+}
+
+.nav-buttondisconnect {
+    -fx-background-color: #DD4B39;
+    -fx-border-radius: 4;
+    -fx-text-fill: white;
+
+    -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.15), 6.0, 0.7, 0.0, 1.5);
+}
+.nav-buttondisconnect:hover {
+    -fx-background-color:  #B03C2D;
+}
+.btn_material{
+    -fx-background-color: transparent;
+}
+/*Material look tableview*/
+.table-view {
+    /*     Constants used throughout the tableview. */
+    -fx-table-header-border-color: transparent;
+    -fx-table-cell-border-color: -fx-box-border;
+    /*    Horizontal Lines*/
+    -fx-background-color: transparent;
+}
+
+/* The column header row is made up of a number of column-header, one for each
+   TableColumn, and a 'filler' area that extends from the right-most column
+   to the edge of the tableview, or up to the 'column control' button. */
+.table-view .filler, .table-view .column-header
+{
+    -fx-size: 40;
+    -fx-border-style: null;
+    -fx-border-color: rgb(200.0, 200.0, 200.0);
+    -fx-border-width: 0 0 1 0;
+    -fx-background-color: transparent;
+}
+
+.table-view .show-hide-columns-button
+{
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header .label,
+.table-view .column-drag-header .label
+{
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-view .column-header-background
+{
+    -fx-background-color: transparent;
+}
+
+.table-row-cell {
+    -fx-cell-size: 30px;
+}
+
+.table-cell {
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+}
+
+.jfx-snackbar-content{
+    -fx-background-color: #000;
+    -fx-background-radius: 30 30 30 30;
+    -fx-background-size: 20;
+}
+.jfx-snackbar-toast{
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14;
+}
+
+.error{
+    -fx-fill: #f39c12;
+}
+#tfSearch{
+    -fx-padding: 0 19;
+    -fx-background-color: transparent, white, transparent,white;
+    -fx-background-insets: 0, 6, 0;
+    -fx-background-radius: 8em;
+
+}
+
+.cardWhite{
+    -fx-background-color: #fff;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-effect:  dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.15), 6.0, 0.7, 0.0,1.5);
+}
+
+/**************************************************
+ * Progress Spinners
+**************************************************/
+/*#customSpinner1 {
+    -mfx-color1: #7A0ED9;
+    -mfx-color2: #EB00A6;
+    -mfx-color3: #FF1471;
+    -mfx-color4: #FF7C4A;
+}
+
+#customSpinner1 .track {
+    -fx-stroke: #ebebeb;
+}*/
+
+#determinateSpinner .text {
+    -fx-font-family: 'Visby Round CF Demi Bold';
+    -fx-font-size: 18;
+    -fx-fill: black;
+}
+
+#determinateSpinner:range1 .arc {
+    -fx-fill: #FF6088;
+}
+
+#determinateSpinner:range2 .arc {
+    -fx-fill: #00BCFF;
+}
+
+#determinateSpinner:range3 .arc {
+    -fx-fill: #1EC400;
+}
+
+/**************************************************
+ * Progress Bars
+**************************************************/
+/*
+#customBar1 .bar1 {
+    -fx-fill: -common-gradient;
+}
+
+#customBar1 .bar2 {
+    -fx-fill: -secondary-gradient;
+}
+
+#customBar2 .track {
+    -fx-fill: -mfx-purple;
+    -fx-stroke: -mfx-purple;
+    -fx-stroke-width: 2;
+}
+
+#customBar2 .bar1,
+#customBar2 .bar2 {
+    -fx-stroke: -mfx-purple;
+    -fx-stroke-width: 1;
+    -fx-fill: white;
+}
+
+#determinateBar:range1 .bar1 {
+    -fx-fill: -mfx-red;
+}
+
+#determinateBar:range1 .track {
+    -fx-fill: derive(-mfx-red, 85%)
+}
+
+#determinateBar:range2 .bar1 {
+    -fx-fill: -mfx-blue;
+}
+
+#determinateBar:range2 .track {
+    -fx-fill: derive(-mfx-blue, 85%)
+}
+
+#determinateBar:range3 .bar1 {
+    -fx-fill: -mfx-green;
+}
+
+#determinateBar:range3 .track {
+    -fx-fill: derive(-mfx-green, 85%);
+}*/
